@@ -3,6 +3,7 @@
 本地优先的轻量效率工具集官方主页与隐私政策托管站点（GitHub Pages）。
 
 - 官方导航首页：https://noon-lab.github.io/
+- 爱发电官方主页：https://ifdian.net/a/noonlab
 - 联系邮箱：alannoon@qq.com
 
 ## 产品列表
