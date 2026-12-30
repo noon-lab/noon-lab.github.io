@@ -228,7 +228,7 @@
       <p class="section-sub">按小红书小工具官方买断规范拆分为免费体验版与付费完整版，先试后买，一次买断无续费。</p>
       <div class="pricing-grid">
         <div class="price-card">
-          <strong>免费体验版</strong>
+          <strong>免费体验版 · 词斩闯关</strong>
           <div class="price">¥0 <small>永久免费</small></div>
           <ul class="price-list">
             <li>前 2 大关共 100 个三库重叠高频词</li>
@@ -237,10 +237,10 @@
             <li>3:4 战绩打卡海报生成与保存</li>
             <li>橘子汽水默认主题（橘宝陪背）</li>
           </ul>
-          <a class="btn btn-secondary" style="width:100%;" href="#faq">小红书搜「词斩闯关」体验</a>
+          <a class="btn btn-secondary" style="width:100%;" href="#how-to-buy">查看小红书打开步骤</a>
         </div>
         <div class="price-card pro">
-          <strong>付费完整版（PRO）</strong>
+          <strong>词斩闯关 · 完整版（PRO）</strong>
           <div class="price">¥9.9 <small>一次买断</small></div>
           <ul class="price-list">
             <li>全部 44 大关 · 2,200 个高频真题词（核心/六级/考研三卷）</li>
@@ -249,7 +249,25 @@
             <li>全部 4 套陪伴主题皮肤（含深夜台灯暗色模式）</li>
             <li>全部 8 枚荣誉成就徽章收集</li>
           </ul>
-          <a class="btn btn-primary" style="width:100%;" href="#faq">小红书站内买断 · 无站外付费</a>
+          <a class="btn btn-primary" style="width:100%;" href="#how-to-buy">小红书站内买断 · 查看作品 ID</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-to-buy">
+      <div class="card" style="max-width:820px;margin:0 auto;">
+        <h3 style="margin:0 0 10px;font-size:20px;">如何在小红书打开免费版或买断完整版</h3>
+        <p style="margin:0 0 12px;color:var(--muted);font-size:15px;">小红书小工具无独立商店搜索榜，也不支持站外付费或小工具之间直接跳转。请按以下步骤在小红书 App 内打开：</p>
+        <ol style="margin:0 0 16px;padding-left:20px;color:var(--ink);font-size:15px;">
+          <li>打开小红书 App，搜索创作者昵称 <strong>NOON Lab</strong> 或关键词「<strong>词斩闯关</strong>」进入作者主页与挂载笔记；</li>
+          <li>免费试玩请点笔记左下角「<strong>词斩闯关</strong>」（前 2 关共 100 词）；</li>
+          <li>买断完整版请在作者主页打开独立付费小工具「<strong>词斩闯关 · 完整版</strong>」，在小红书站内 <strong>¥9.9 一次买断</strong>（无自动续费、无站外转账）。</li>
+        </ol>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--surface-soft);border:2px solid var(--border);">
+          <span style="font-size:13px;color:var(--muted);font-weight:700;">完整版小红书作品 AppID：</span>
+          <code id="pro-appid-text" style="font-size:14px;font-weight:800;color:var(--ink);word-break:break-all;">6b35156c3d72ae0015ca4c3b</code>
+          <button type="button" id="copy-appid-btn" class="btn btn-secondary" style="padding:7px 14px;font-size:13px;margin-left:auto;cursor:pointer;">一键复制 ID</button>
+          <span id="copy-appid-tip" style="font-size:12px;color:var(--ok);font-weight:700;"></span>
         </div>
       </div>
     </section>
@@ -273,7 +291,7 @@
         </div>
         <div class="faq-item">
           <h3>付费完整版怎么买？会不会自动续费？</h3>
-          <p>100% 走小红书官方小工具站内买断支付，¥9.9 一次买断，没有订阅和自动扣费，也不引导加微信或跳站外付款。</p>
+          <p>请前往创作者 <strong>NOON Lab</strong> 小红书主页，打开独立小工具「<strong>词斩闯关 · 完整版</strong>」（作品 AppID：<code>6b35156c3d72ae0015ca4c3b</code>）。100% 走小红书官方站内买断支付，¥9.9 一次买断，没有订阅和自动扣费，也不引导加微信或跳站外付款。</p>
         </div>
         <div class="faq-item">
           <h3>没网或在地铁上能刷吗？</h3>
@@ -283,9 +301,31 @@
     </section>
 
     <footer>
-      <strong>NOON Lab</strong> · 词斩闯关 v1.0.0 · 联系与反馈：<a href="mailto:alannoon@qq.com">alannoon@qq.com</a> · <a href="./privacy.html">隐私政策</a><br>
-      <span style="font-size:12px;">默认托管路径模板：https://noon-lab.github.io/xhs-study-quest/</span>
+      <strong>NOON Lab</strong> · 词斩闯关 v1.0.1 · 联系与反馈：<a href="mailto:alannoon@qq.com">alannoon@qq.com</a> · <a href="./privacy.html">隐私政策</a><br>
+      <span style="font-size:12px;">官方主页：<a href="https://noon-lab.github.io/xhs-study-quest/">https://noon-lab.github.io/xhs-study-quest/</a></span>
     </footer>
   </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("copy-appid-btn");
+      var tip = document.getElementById("copy-appid-tip");
+      var text = document.getElementById("pro-appid-text").textContent.trim();
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        function ok() { tip.textContent = "已复制"; setTimeout(function () { tip.textContent = ""; }, 2000); }
+        function fail() {
+          try {
+            var r = document.createRange();
+            r.selectNodeContents(document.getElementById("pro-appid-text"));
+            var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+            tip.textContent = "已选中，请手动复制";
+          } catch (e) { tip.textContent = "请手动选中复制"; }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok).catch(fail);
+        } else { fail(); }
+      });
+    })();
+  </script>
 </body>
 </html>

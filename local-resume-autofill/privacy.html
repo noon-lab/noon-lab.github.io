@@ -36,33 +36,35 @@
       </ul>
 
       <h2>2. 浏览器扩展权限用途说明</h2>
-      <table class="doc-table">
-        <thead>
-          <tr><th>权限</th><th>类型</th><th>具体用途</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>storage</code></td>
-            <td>安装时必需</td>
-            <td>在本地 <code>chrome.storage.local</code> 存储简历档案、投递记录、界面设置及离线激活码状态。</td>
-          </tr>
-          <tr>
-            <td><code>activeTab</code></td>
-            <td>安装时必需</td>
-            <td>仅当你主动点击扩展图标时，临时获得当前标签页的访问权限，用于扫描/回填表单或提取当前岗位 JD。</td>
-          </tr>
-          <tr>
-            <td><code>scripting</code></td>
-            <td>安装时必需</td>
-            <td>仅在点击时向当前标签页按需注入填表脚本，不在后台常驻监听任意网页。</td>
-          </tr>
-          <tr>
-            <td>主流 AI API 域名</td>
-            <td>可选（<code>optional_host_permissions</code>）</td>
-            <td>仅在 Pro 用户主动使用「AI 按 JD 润色」并点击生成时，按需申请所选单个 HTTPS 接口域名（如 DeepSeek、通义千问、Kimi、智谱 GLM 或 OpenAI）。</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>权限</th><th>类型</th><th>具体用途</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>storage</code></td>
+              <td>安装时必需</td>
+              <td>在本地 <code>chrome.storage.local</code> 存储简历档案、投递记录、界面设置及离线激活码状态。</td>
+            </tr>
+            <tr>
+              <td><code>activeTab</code></td>
+              <td>安装时必需</td>
+              <td>仅当你主动点击扩展图标时，临时获得当前标签页的访问权限，用于扫描/回填表单或提取当前岗位 JD。</td>
+            </tr>
+            <tr>
+              <td><code>scripting</code></td>
+              <td>安装时必需</td>
+              <td>仅在点击时向当前标签页按需注入填表脚本，不在后台常驻监听任意网页。</td>
+            </tr>
+            <tr>
+              <td>主流 AI API 域名</td>
+              <td>可选（<code>optional_host_permissions</code>）</td>
+              <td>仅在 Pro 用户主动使用「AI 按 JD 润色」并点击生成时，按需申请所选单个 HTTPS 接口域名（如 DeepSeek、通义千问、Kimi、智谱 GLM 或 OpenAI）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>本扩展<strong>未申请</strong> <code>&lt;all_urls&gt;</code>、<code>cookies</code>、<code>webRequest</code>、<code>history</code> 或剪贴板读取权限。</p>
 
       <h2>3. 可选的第三方数据流向</h2>

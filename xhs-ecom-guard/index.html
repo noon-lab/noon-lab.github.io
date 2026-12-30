@@ -132,7 +132,7 @@
     }
 
     /* Section base */
-    section { padding: 56px 0; }
+    section { padding: 56px 0; scroll-margin-top: 72px; }
     .section-head { text-align: center; max-width: 680px; margin: 0 auto 30px; }
     .section-head h2 {
       margin: 0 0 10px; font-size: clamp(22px, 2.8vw, 30px);
@@ -281,6 +281,8 @@
     .price-sub { font-size: 13px; color: var(--subtle); margin-bottom: 16px; }
     .price-card ul { margin: 0 0 22px; padding-left: 18px; color: var(--muted); font-size: 14px; flex: 1; }
     .price-card li { margin-bottom: 8px; }
+    .price-cta-stack { display: flex; flex-direction: column; gap: 8px; }
+    .price-sla { margin: 8px 0 0; font-size: 12px; color: var(--subtle); line-height: 1.5; text-align: center; }
 
     /* FAQ */
     .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
@@ -361,7 +363,7 @@
           <p class="hero-desc">直接在小红书创作者中心、公众号、千牛/淘宝、拼多多、抖店后台实时标红广告法极限词与限流敏感词。鼠标点一下，就能换成不影响种草力的安全说法。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#demo">直接在线免费体验</a>
-            <a class="btn btn-outline" href="#pricing">获取 Edge 扩展包 (v1.0.0)</a>
+            <a class="btn btn-outline" href="#pricing">查看 Edge 扩展与 Pro (v1.0.1)</a>
           </div>
           <div class="hero-meta">
             <span>
@@ -560,7 +562,8 @@
               <li>变形词 / 空格符号规避检测</li>
               <li>常见中性语境自动降误报</li>
             </ul>
-            <a class="btn btn-outline" href="mailto:alannoon@qq.com?subject=词盾EcomGuard扩展包咨询">获取安装包 / 等待商店上架</a>
+            <a class="btn btn-outline" href="mailto:alannoon@qq.com?subject=词盾EcomGuard扩展包优先试用">Edge 商店审核中 · 邮件优先试用</a>
+            <p class="price-sla">预计 3–5 个工作日过审上线，发邮件可先拿离线安装包。</p>
           </div>
 
           <div class="price-card featured">
@@ -575,7 +578,11 @@
               <li>自定义 JSON 禁用词库导入导出</li>
               <li>导出发布前合规体检 CSV 报表</li>
             </ul>
-            <a class="btn btn-primary" href="https://ifdian.net/a/noonlab" target="_blank" rel="noopener noreferrer">前往爱发电支持并获取激活码</a>
+            <div class="price-cta-stack">
+              <a class="btn btn-primary" href="https://ifdian.net/item/c4a7fe0c046311f28bdf525400c8052f" target="_blank" rel="noopener">终身个人运营版（¥69 买断）</a>
+              <a class="btn btn-outline" href="https://ifdian.net/item/5a8f9f9c045f11f28c2a525400c8052f" target="_blank" rel="noopener">季度版（¥29.9 / 90天）</a>
+            </div>
+            <p class="price-sla">爱发电站内私信发放离线激活码，24 小时内必达（创作者认证完成后自动秒发）。</p>
           </div>
 
           <div class="price-card">
@@ -625,7 +632,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div><strong>NOON Lab</strong> · 词盾 EcomGuard v1.0.0 · 规则仅作发布前自查参考，不构成法律意见。</div>
+      <div><strong>NOON Lab</strong> · 词盾 EcomGuard v1.0.1 · 规则仅作发布前自查参考，不构成法律意见。</div>
       <div class="footer-links">
         <a href="privacy.html">隐私政策</a>
         <a href="mailto:alannoon@qq.com">联系开发者 (alannoon@qq.com)</a>

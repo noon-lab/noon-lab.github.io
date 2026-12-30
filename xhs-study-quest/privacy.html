@@ -45,6 +45,7 @@
       <ul>
         <li><strong>相册写入权限（仅主动保存时触发）</strong>：当你点击打卡海报页面的「保存到相册」按钮时，小工具会调用小红书官方 <code>saveImageToPhotosAlbum</code> 接口将 Canvas 绘制的本地 PNG 图片保存至相册，不会读取你的相册内容。</li>
         <li><strong>短振动反馈</strong>：答对或答错时调用小红书官方 <code>vibrateShort</code> 提供触感反馈，不涉及系统敏感权限。</li>
+        <li><strong>窗口安全区信息</strong>：启动时调用小红书官方 <code>getWindowInfo</code> 仅读取屏幕安全区与顶部胶囊按钮位置，用于界面防遮挡排版，不采集设备识别码或个人隐私。</li>
       </ul>
 
       <h2>3. 第三方支付与数据边界</h2>

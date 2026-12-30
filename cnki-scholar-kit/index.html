@@ -646,7 +646,7 @@
                 <input id="dJournal" type="text" value="情报学报">
               </div>
               <div class="field">
-                <label for="dVol">卷(期):页码（例：44(3):112-125）</label>
+                <label for="dVol" id="dVolLabel">卷(期):页码（例：44(3):112-125）</label>
                 <input id="dVol" type="text" value="44(3):112-125">
               </div>
             </div>
@@ -766,21 +766,22 @@
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>单篇 PDF 下载自动规范重命名</span></li>
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>单篇一键复制 GB/T 7714 与 BibTeX</span></li>
             </ul>
-            <a class="btn btn-outline" href="mailto:alannoon@qq.com?subject=知研助手安装咨询">Edge 商店上架筹备中（邮件联系）</a>
+            <a class="btn btn-outline" href="mailto:alannoon@qq.com?subject=知研助手安装咨询">Edge 商店审核中 · 邮件优先获取</a>
+            <p style="margin:8px 0 0;font-size:12px;color:var(--muted);text-align:center;">预计 3-5 个工作日上线，发邮件可提前拿安装包</p>
           </div>
 
           <div class="price-card featured">
             <span class="price-tag">适合应届毕业生</span>
             <h3 class="price-name">Pro 毕业季通关版</h3>
             <div class="price-amount">¥19.9</div>
-            <p class="price-sub">一次买断 · 有效期覆盖当届毕业季</p>
+            <p class="price-sub">一次买断 · 有效期至 2027-07-31</p>
             <ul class="price-features">
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>包含全部免费版功能</span></li>
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>批量勾选生成编号 <code>[1]..[N]</code>（导出 <code>.txt</code> / <code>.bib</code> / <code>.docx</code>）</span></li>
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>合法 PDF 队列批量下载与子目录整理</span></li>
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>文献综述对比 Excel/CSV 表（支持 BYOK AI 三列提炼）</span></li>
             </ul>
-            <a class="btn btn-teal" href="https://ifdian.net/a/noonlab" target="_blank" rel="noopener noreferrer">前往爱发电支持并获取激活码</a>
+            <a class="btn btn-teal" href="https://ifdian.net/item/518f1bde045f11f2a675525400c8052f" target="_blank" rel="noopener noreferrer">前往爱发电获取毕业季版（¥19.9）</a>
           </div>
 
           <div class="price-card">
@@ -792,10 +793,10 @@
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>无有效期限制，适合读研/长期科研</span></li>
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>后续适配网站改版与新学术站优先支持</span></li>
             </ul>
-            <a class="btn btn-primary" href="https://ifdian.net/a/noonlab" target="_blank" rel="noopener noreferrer">前往爱发电获取终身版激活码</a>
+            <a class="btn btn-primary" href="https://ifdian.net/item/d120adbe046311f2ba35525400c8052f" target="_blank" rel="noopener noreferrer">前往爱发电获取终身版（¥29.9）</a>
           </div>
         </div>
-        <p style="text-align:center;color:var(--muted);font-size:13.5px;margin-top:18px;">如激活或使用遇到问题，7 天内可发邮件至 <a href="mailto:alannoon@qq.com" style="text-decoration:underline;">alannoon@qq.com</a> 协助排查或沟通退款。</p>
+        <p style="text-align:center;color:var(--muted);font-size:13.5px;margin-top:18px;">付款后通过爱发电站内私信发放离线激活码（24 小时内必达，认证后自动秒发）。如激活或使用遇到问题，7 天内可发邮件至 <a href="mailto:alannoon@qq.com" style="text-decoration:underline;">alannoon@qq.com</a> 协助排查或沟通退款。</p>
       </div>
     </section>
 
@@ -839,6 +840,11 @@
       const clean = (s) => String(s || '').trim().replace(/\s+/g, ' ');
       const sanitize = (s) => clean(s).replace(/[\\/:*?"<>|]/g, '-').replace(/-{2,}/g, '-').replace(/^[\s.\-_]+|[\s.\-_]+$/g, '') || 'untitled';
 
+      function todayISO() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
       function fmtAuthor(a) {
         if (CJK.test(a)) return a.replace(/\s+/g, '');
         const p = a.split(/\s+/).filter(Boolean);
@@ -848,13 +854,45 @@
         return `${last} ${init}`;
       }
 
+      function parseVolIssuePages(raw) {
+        const t = clean(raw);
+        const m = t.match(/^([^:：]+)[:：](.+)$/);
+        const viRaw = m ? m[1].trim() : t;
+        const pages = m ? clean(m[2]).replace(/[–—～~]|--+/g, '-') : '';
+        const vi = viRaw.match(/^(\d+)\s*[（(]\s*([A-Za-z0-9]+)\s*[)）]$/);
+        if (vi) return { volume: vi[1], issue: vi[2], pages };
+        const issOnly = viRaw.match(/^[（(]\s*([A-Za-z0-9]+)\s*[)）]$/);
+        if (issOnly) return { volume: '', issue: issOnly[1], pages };
+        if (/^\d+$/.test(viRaw)) return { volume: viRaw, issue: '', pages };
+        return { volume: '', issue: '', pages: m ? pages : (/\d+\s*[-–—]\s*\d+/.test(t) ? t.replace(/[–—～~]|--+/g, '-') : '') };
+      }
+
+      function tidy(str) {
+        return String(str || '')
+          .replace(/\s+\./g, '.')
+          .replace(/\.\s*\./g, '.')
+          .replace(/\s+,/g, ',')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+      }
+
       function render() {
         const type = document.getElementById('dType').value;
+        const volLabel = document.getElementById('dVolLabel');
+        if (volLabel) {
+          volLabel.textContent = type === 'EB/OL'
+            ? 'arXiv ID 或链接（可选，如 2501.12948）'
+            : type === 'C'
+              ? '起止页码（可选，如 468-471）'
+              : type === 'D'
+                ? '页码（可选）'
+                : '卷(期):页码（例：44(3):112-125）';
+        }
         const year = clean(document.getElementById('dYear').value) || '2025';
-        const title = clean(document.getElementById('dTitle').value) || '无题名';
+        const title = clean(document.getElementById('dTitle').value).replace(/\.+$/, '') || '无题名';
         const authorsRaw = clean(document.getElementById('dAuthors').value);
         const authors = authorsRaw ? authorsRaw.split(/\s*[,;，；、]\s*/).filter(Boolean) : [];
-        const journal = clean(document.getElementById('dJournal').value);
+        const journal = clean(document.getElementById('dJournal').value).replace(/\.+$/, '');
         const volRaw = clean(document.getElementById('dVol').value);
         const first = authors[0] || '佚名';
         const isZh = authors.some((a) => CJK.test(a));
@@ -864,25 +902,60 @@
 
         document.getElementById('outFile').textContent = `${sanitize(year)}-${sanitize(first)}-${sanitize(title)}.pdf`;
 
-        let gbt = `[1] ${aStr ? aStr + '. ' : ''}${title}[${type}]`;
+        const head = `${aStr ? aStr + '. ' : ''}${title}[${type}]`;
+        let gbt = '';
         let bib = '';
-        const key = `${isZh ? 'ref' : first.split(/\s+/).pop().toLowerCase().replace(/[^a-z]/g, '')}${year}paper`;
+        const firstLast = isZh ? 'ref' : (first.split(/\s+/).pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'ref');
+        const key = `${firstLast}${year}paper`;
         if (type === 'D') {
-          gbt += `. ${journal || '高校学位论文库'}, ${year}.`;
+          gbt = tidy(`[1] ${head}. ${journal || '高校学位论文库'}, ${year}.`);
           bib = `@mastersthesis{${key},\n  title = {{${title}}},\n  author = {${authors.join(' and ')}},\n  school = {${journal}},\n  year = {${year}}\n}`;
         } else if (type === 'C') {
-          gbt += `//${journal || '学术会议论文集'}. ${year}${volRaw ? ': ' + volRaw : ''}.`;
-          bib = `@inproceedings{${key},\n  title = {{${title}}},\n  author = {${authors.join(' and ')}},\n  booktitle = {${journal}},\n  year = {${year}}\n}`;
+          const parsed = parseVolIssuePages(volRaw);
+          const pg = parsed.pages;
+          gbt = tidy(`[1] ${head}//${journal || '学术会议论文集'}. ${year}${pg ? ': ' + pg : ''}.`);
+          const fields = [
+            `  title = {{${title}}}`,
+            `  author = {${authors.join(' and ')}}`,
+            `  booktitle = {${journal}}`,
+            `  year = {${year}}`
+          ];
+          if (pg) fields.push(`  pages = {${pg.replace(/-/g, '--')}}`);
+          bib = `@inproceedings{${key},\n${fields.join(',\n')}\n}`;
         } else if (type === 'EB/OL') {
-          const aid = volRaw && /\d{4}\.\d+/.test(volRaw) ? volRaw : '2501.12948';
-          gbt += `. (${year})[2026-12-30]. https://arxiv.org/abs/${aid}.`;
-          bib = `@misc{${key},\n  title = {{${title}}},\n  author = {${authors.join(' and ')}},\n  eprint = {${aid}},\n  archivePrefix = {arXiv},\n  year = {${year}}\n}`;
+          const idMatch = `${volRaw} ${journal}`.match(/(?:arxiv:\s*)?(\d{4}\.\d{4,5}(?:v\d+)?)/i);
+          const arxivId = idMatch ? idMatch[1] : '';
+          const urlMatch = `${volRaw} ${journal}`.match(/https?:\/\/\S+/i);
+          const url = arxivId ? `https://arxiv.org/abs/${arxivId}` : (urlMatch ? urlMatch[0] : '');
+          const access = todayISO();
+          gbt = tidy(`[1] ${head}. (${year})[${access}].${url ? ' ' + url + '.' : ''}`);
+          const fields = [
+            `  title = {{${title}}}`,
+            `  author = {${authors.join(' and ')}}`
+          ];
+          if (arxivId) {
+            fields.push(`  eprint = {${arxivId}}`);
+            fields.push(`  archivePrefix = {arXiv}`);
+          } else if (journal) {
+            fields.push(`  howpublished = {${journal}}`);
+          }
+          fields.push(`  year = {${year}}`);
+          if (url) fields.push(`  url = {${url}}`);
+          bib = `@misc{${key},\n${fields.join(',\n')}\n}`;
         } else {
-          const m = volRaw.match(/^([^:：]+)[:：](.+)$/);
-          const vi = m ? m[1].trim() : volRaw;
-          const pg = m ? m[2].trim() : '';
-          gbt += `. ${journal}${year ? ', ' + year : ''}${vi ? ', ' + vi : ''}${pg ? ': ' + pg : ''}.`;
-          bib = `@article{${key},\n  title = {{${title}}},\n  author = {${authors.join(' and ')}},\n  journal = {${journal}},\n  year = {${year}}${pg ? ',\n  pages = {' + pg.replace('-', '--') + '}' : ''}\n}`;
+          const { volume, issue, pages } = parseVolIssuePages(volRaw);
+          const viStr = volume && issue ? `${volume}(${issue})` : (volume || (issue ? `(${issue})` : ''));
+          gbt = tidy(`[1] ${head}. ${journal}${year ? ', ' + year : ''}${viStr ? ', ' + viStr : ''}${pages ? ': ' + pages : ''}.`);
+          const fields = [
+            `  title = {{${title}}}`,
+            `  author = {${authors.join(' and ')}}`,
+            `  journal = {${journal}}`
+          ];
+          if (volume) fields.push(`  volume = {${volume}}`);
+          if (issue) fields.push(`  number = {${issue}}`);
+          if (pages) fields.push(`  pages = {${pages.replace(/-/g, '--')}}`);
+          fields.push(`  year = {${year}}`);
+          bib = `@article{${key},\n${fields.join(',\n')}\n}`;
         }
         document.getElementById('outGbt').textContent = gbt;
         document.getElementById('outBib').textContent = bib;
@@ -896,12 +969,30 @@
       document.querySelectorAll('.copy-mini').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const txt = document.getElementById(btn.dataset.copy).textContent;
+          const old = btn.textContent;
+          let ok = false;
           try {
-            await navigator.clipboard.writeText(txt);
-            const old = btn.textContent;
-            btn.textContent = '已复制';
-            setTimeout(() => { btn.textContent = old; }, 1400);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(txt);
+              ok = true;
+            }
           } catch {}
+          if (!ok) {
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = txt;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              ok = document.execCommand('copy');
+              ta.remove();
+            } catch {
+              ok = false;
+            }
+          }
+          btn.textContent = ok ? '已复制' : '复制失败';
+          setTimeout(() => { btn.textContent = old; }, 1600);
         });
       });
       render();
