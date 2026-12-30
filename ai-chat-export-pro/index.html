@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>言迹 AI 导出 - DeepSeek/豆包/ChatGPT/Gemini 大纲导航 &amp; 公式无损转 Word</title>
+  <meta name="description" content="纯本地运行的 Manifest V3 浏览器扩展：为 DeepSeek、豆包、Kimi、腾讯元宝、通义千问、ChatGPT、Gemini 提供右侧可折叠大纲目录、勾选局部导出、原生可编辑 Word 公式(.docx)与纯白省墨打印 PDF，不上传任何聊天记录。" />
+  <meta property="og:title" content="言迹 AI 导出 · NOON Lab" />
+  <meta property="og:description" content="AI 长对话右侧大纲秒跳转，公式与表格纯本地无损导出原生 Word (.docx)。" />
+  <meta property="og:image" content="https://noon-lab.github.io/ai-chat-export-pro/assets/screenshots/promo-banner-1280x800.png" />
+  <link rel="icon" href="assets/icons/icon-32.png" type="image/png" />
+  <style>
+    :root {
+      --primary: #1D4ED8;
+      --primary-hover: #1E40AF;
+      --secondary: #0D9488;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-tint: #EFF6FF;
+      --teal-tint: #F0FDFA;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --danger: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button, a { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--ink);
+    }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand-sub { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--ink-2); }
+    .nav-links a { text-decoration: none; transition: color 0.15s ease; }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--surface-tint); }
+    .btn-sm { padding: 8px 14px; font-size: 13.5px; }
+
+    /* Hero */
+    .hero { padding: 56px 0 44px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--teal-tint);
+      border: 1px solid #99F6E4;
+      color: #0F766E;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .hero-desc {
+      margin: 0 0 24px;
+      font-size: 16.5px;
+      color: var(--ink-2);
+      max-width: 540px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .hero-note { font-size: 13px; color: var(--muted); }
+    .hero-visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+    }
+    .hero-visual img { border-radius: 12px; width: 100%; height: auto; }
+    .platform-bar {
+      margin-top: 38px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .platform-bar-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .platform-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .p-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    .section-head { text-align: center; max-width: 660px; margin: 0 auto 32px; }
+    .section-head h2 { margin: 0 0 10px; font-size: clamp(23px, 3vw, 31px); line-height: 1.28; }
+    .section-head p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+
+    /* Compare */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .cmp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .cmp-card.after { border-color: #93C5FD; background: #FFFFFF; }
+    .cmp-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    .cmp-badge.bad { background: var(--danger-bg); color: var(--danger); }
+    .cmp-badge.good { background: var(--surface-tint); color: var(--primary); }
+    .raw-box {
+      background: #F8FAFC;
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: "SF Mono", Consolas, Menlo, monospace;
+      font-size: 13px;
+      color: #475569;
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+    .clean-box {
+      background: #FFFFFF;
+      border: 1px solid #BFDBFE;
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 14px;
+    }
+    .clean-box h3 { margin: 0 0 8px; font-size: 15px; color: var(--primary); }
+    .math-preview {
+      text-align: center;
+      padding: 10px;
+      margin: 8px 0;
+      background: var(--bg);
+      border-radius: 8px;
+      font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+      font-size: 18px;
+    }
+    .mini-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+    .mini-table th, .mini-table td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    .mini-table thead th { border-top: 2px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+    .mini-table tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
+    .cmp-list { margin: 14px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+    .cmp-list li { margin-bottom: 5px; }
+
+    /* Features */
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .feat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface-tint);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .feat-icon.teal { background: var(--teal-tint); color: var(--secondary); }
+    .feat-card h3 { margin: 0 0 8px; font-size: 16.5px; }
+    .feat-card p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+
+    /* Privacy Banner */
+    .privacy-band {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .privacy-band h3 { margin: 0 0 8px; font-size: 20px; }
+    .privacy-band p { margin: 0 0 12px; color: var(--ink-2); font-size: 14.5px; }
+    .perm-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .perm-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--teal-tint);
+      color: #0F766E;
+      border: 1px solid #99F6E4;
+    }
+    .perm-pill.no { background: #F1F5F9; color: #475569; border-color: var(--border); text-decoration: line-through; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 820px; margin: 0 auto; }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+    .price-card.pro { border: 2px solid var(--primary); }
+    .price-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .price-name { font-size: 18px; font-weight: 700; }
+    .price-tag { font-size: 12px; font-weight: 700; color: var(--primary); background: var(--surface-tint); padding: 3px 9px; border-radius: 999px; }
+    .price-val { font-size: 34px; font-weight: 800; margin: 4px 0; }
+    .price-val span { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .price-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+    .check-list { list-style: none; padding: 0; margin: 0 0 22px; flex: 1; }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      margin-bottom: 10px;
+    }
+    .check-list svg { flex-shrink: 0; margin-top: 3px; color: var(--secondary); }
+
+    /* FAQ */
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    details.faq-item summary {
+      font-weight: 600;
+      font-size: 15.5px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-size: 20px; color: var(--muted); line-height: 1; }
+    details.faq-item[open] summary::after { content: "−"; color: var(--primary); }
+    details.faq-item p { margin: 10px 0 0; font-size: 14.5px; color: var(--ink-2); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--primary); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .compare-grid, .feat-grid, .privacy-band, .pricing-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding-top: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/icons/logo-256.png" alt="言迹 AI 导出 Logo" />
+        <span>言迹 AI 导出 <span class="brand-sub">by NOON Lab</span></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#compare">效果对比</a>
+        <a href="#features">核心功能</a>
+        <a href="#pricing">价格方案</a>
+        <a href="#faq">常见问题</a>
+        <a href="privacy.html">隐私政策</a>
+      </nav>
+      <a href="#pricing" class="btn btn-primary btn-sm">获取扩展</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              纯本地运行 · 不上传任何聊天记录
+            </div>
+            <h1>AI 长对话秒跳大纲，<br />公式无损导出可编辑 Word</h1>
+            <p class="hero-desc">
+              适配 DeepSeek、豆包、Kimi、腾讯元宝、通义千问、ChatGPT、Gemini。
+              聊到几十轮也能侧栏检索直达，勾选需要的轮次，在浏览器本地直接生成带原生可编辑 OMML 公式的 <code>.docx</code>、Markdown 与纯白省墨 PDF。
+            </p>
+            <div class="hero-actions">
+              <a href="#pricing" class="btn btn-primary">
+                免费版立即开始（每日 3 次 Word 导出）
+              </a>
+              <a href="#compare" class="btn btn-outline">查看导出前后对比</a>
+            </div>
+            <p class="hero-note">Manifest V3 扩展 · 无需注册登录 · Edge / Chrome / Firefox 通用</p>
+          </div>
+          <div class="hero-visual">
+            <img src="assets/screenshots/promo-banner-1280x800.png" alt="言迹 AI 导出：左侧大纲导航、中间对话流、右侧结构化 Word 文档与数学公式" width="1280" height="800" />
+          </div>
+        </div>
+
+        <div class="platform-bar" aria-label="支持的 AI 平台">
+          <span class="platform-bar-label">已定向适配 7 大平台：</span>
+          <div class="platform-tags">
+            <span class="p-tag">DeepSeek</span>
+            <span class="p-tag">豆包</span>
+            <span class="p-tag">Kimi</span>
+            <span class="p-tag">腾讯元宝</span>
+            <span class="p-tag">通义千问</span>
+            <span class="p-tag">ChatGPT</span>
+            <span class="p-tag">Gemini</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="container">
+        <div class="section-head">
+          <h2>复制 AI 回答进 Word，到底省了多少返工？</h2>
+          <p>直接复制会把 LaTeX 源码、表格和代码框全部打散；言迹在本地按 ECMA-376 OpenXML 标准直接打包为原生 Word 文档。</p>
+        </div>
+        <div class="compare-grid">
+          <article class="cmp-card">
+            <span class="cmp-badge bad">以前：手动复制粘贴</span>
+            <div class="raw-box">### 一、求根公式
+对于 $ax^2 + bx + c = 0$（$a \ne 0$），其解为：
+$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+| 判别式 | 实根数量 |
+| --- | --- |
+| $\Delta > 0$ | 2 个不等实根 |</div>
+            <ul class="cmp-list">
+              <li>公式变成满屏 <code>$...$</code> 和反斜杠源码，Word 里无法编辑</li>
+              <li>Markdown 表格塌成竖线文本，要重新画表填格</li>
+              <li>想找第 12 轮的推导结论，得一路往上滚到底</li>
+            </ul>
+          </article>
+          <article class="cmp-card after">
+            <span class="cmp-badge good">现在：言迹一键导出 .docx</span>
+            <div class="clean-box">
+              <h3>一、求根公式</h3>
+              <p style="margin:4px 0;">对于 <em>ax</em>² + <em>bx</em> + <em>c</em> = 0（<em>a</em> ≠ 0），其解为：</p>
+              <div class="math-preview">
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+                  <mi>x</mi><mo>=</mo>
+                  <mfrac>
+                    <mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow>
+                    <mrow><mn>2</mn><mi>a</mi></mrow>
+                  </mfrac>
+                </math>
+              </div>
+              <table class="mini-table" aria-label="三线表示例">
+                <thead><tr><th>判别式</th><th>实根数量</th></tr></thead>
+                <tbody>
+                  <tr><td>Δ &gt; 0</td><td>2 个不等实根</td></tr>
+                  <tr><td>Δ = 0</td><td>1 个重根</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="cmp-list">
+              <li>输出原生 <code>&lt;m:oMath&gt;</code>，双击公式即可在 Word/WPS 中修改</li>
+              <li>内置标准清晰、学术宋体小四三线表、黑白省墨 3 套排版</li>
+              <li>支持仅勾选某几轮导出，自动跳过无关寒暄和草稿</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>只做高频刚需，不塞臃肿功能</h2>
+          <p>安装包仅约 175 KB，全部解析、公式转换和 Word 打包都在你的浏览器标签页里完成。</p>
+        </div>
+        <div class="feat-grid">
+          <article class="feat-card">
+            <div class="feat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+            </div>
+            <h3>右侧可折叠大纲目录</h3>
+            <p>自动把每轮提问提取成目录清单，支持关键词搜索、点击平滑定位高亮，以及单独勾选需要导出的轮次。</p>
+          </article>
+          <article class="feat-card">
+            <div class="feat-icon teal" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M5 4h14l-7 8 7 7H5"/></svg>
+            </div>
+            <h3>原生可编辑 Word 公式</h3>
+            <p>优先无损读取 KaTeX/MathJax 原始 TeX，转为 Word OMML（支持分式、积分、矩阵、分段函数及常用化学式 <code>\ce</code>）。</p>
+          </article>
+          <article class="feat-card">
+            <div class="feat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            </div>
+            <h3>纯白省墨打印模式 PDF</h3>
+            <p>去除网页暗色背景和多余按钮，内置离线 MathML 渲染数学公式，打印装订不费墨水。</p>
+          </article>
+          <article class="feat-card">
+            <div class="feat-icon teal" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <h3>标题、表格、代码框保留</h3>
+            <p>完整保留 H1–H4 标题大纲层级、有序/无序列表、带语言标注的等宽代码框、引用块及可选的「思考过程」。</p>
+          </article>
+          <article class="feat-card">
+            <div class="feat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7l3-7z"/></svg>
+            </div>
+            <h3>学术论文规范模板</h3>
+            <p>Pro 版内置宋体小四、Times New Roman、1.5 倍行距、首行缩进 2 字符与标准三线表，导出后微调即可交稿。</p>
+          </article>
+          <article class="feat-card">
+            <div class="feat-icon teal" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>离线验签，免注册账号</h3>
+            <p>Pro 激活码采用本地 ECDSA P-256 非对称签名校验，无需绑定手机号或登录云端账户。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="隐私与最小权限承诺">
+      <div class="container">
+        <div class="privacy-band">
+          <div>
+            <h3>我们不需要你的聊天记录，也没有服务器</h3>
+            <p>
+              扩展严格遵循 Manifest V3 最小权限原则：只向浏览器申请 <code>storage</code> 和 <code>activeTab</code>，只在上述 7 个 AI 对话域名下按需注入脚本。
+              你的论文推导、工作代码和提问记录始终留在你自己的电脑里。
+            </p>
+            <a href="privacy.html" class="btn btn-outline btn-sm">阅读完整隐私政策</a>
+          </div>
+          <div class="perm-pills">
+            <span class="perm-pill">✓ storage（存本地偏好与额度）</span>
+            <span class="perm-pill">✓ activeTab（当前对话页导出）</span>
+            <span class="perm-pill no">&lt;all_urls&gt;</span>
+            <span class="perm-pill no">cookies</span>
+            <span class="perm-pill no">webRequest</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2>先用免费版验货，满意再买断</h2>
+          <p>大纲导航和 Markdown 导出永久免费；每天免费送 3 次原生公式 Word 导出，亲眼确认能在 Word 里双击编辑公式再决定是否支持开发者。</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-head">
+              <span class="price-name">免费版 Free</span>
+            </div>
+            <div class="price-val">¥0 <span>永久免费</span></div>
+            <div class="price-sub">日常轻度使用、验证公式效果</div>
+            <ul class="check-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>全部 7 大 AI 平台右侧大纲目录与搜索跳转</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Markdown 导出不限次数</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>每日 3 次原生 OMML 公式导出 Word（标准模板，带页脚水印）</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>纯白省墨打印模式 PDF</li>
+            </ul>
+            <a href="mailto:alannoon@qq.com?subject=%E8%A8%80%E8%BF%B9AI%E5%AF%BC%E5%87%BA-%E5%AE%89%E8%A3%85%E5%92%A8%E8%AF%A2" class="btn btn-outline">商店审核上线中 · 邮件联系试用</a>
+          </div>
+          <div class="price-card pro">
+            <div class="price-head">
+              <span class="price-name">专业版 Pro</span>
+              <span class="price-tag">早鸟买断</span>
+            </div>
+            <div class="price-val">¥19.9 <span>永久买断（或 ¥9.9/月）</span></div>
+            <div class="price-sub">用户满 1,000 后早鸟价恢复 ¥29.9 · 7 天内无条件反馈沟通</div>
+            <ul class="check-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>无限次原生 OMML 公式导出 Word (.docx)</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>解锁学术论文模板（宋体小四 / 1.5 倍行距 / 三线表）与黑白极简模板</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>去除页脚水印，适合正式报告、作业与论文草稿</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>通过爱发电赞助获取离线激活码，本地验签免登录</li>
+            </ul>
+            <a href="mailto:alannoon@qq.com?subject=%E8%A8%80%E8%BF%B9AI%E5%AF%BC%E5%87%BA-Pro%E6%BF%80%E6%B4%BB%E7%A0%81%E5%92%A8%E8%AF%A2" class="btn btn-primary">获取 Pro 激活码（爱发电 / 邮件联系）</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>常见问题</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>会不会导致 AI 平台账号风控或封号？</summary>
+            <p>不会。言迹只读取你浏览器当前已渲染出来的对话 DOM 节点，不调用任何未公开接口、不读取 Cookie、不发自动化请求，也不会替代你向平台提交消息。</p>
+          </details>
+          <details class="faq-item">
+            <summary>导出后的 Word 公式真的可以修改吗？支持 WPS 吗？</summary>
+            <p>导出的公式是微软 Word 原生 OMML（Office Math Markup Language）节点，而非模糊图片。Microsoft Word 和新版 WPS 都可以直接双击公式修改上下标、分式和希腊字母。若遇到极少数非标准自定义 LaTeX 命令，扩展会自动保留源码文本放进公式框，避免丢失内容。</p>
+          </details>
+          <details class="faq-item">
+            <summary>如果某个 AI 网站改版导致目录暂时识别不到怎么办？</summary>
+            <p>7 个平台的 DOM 适配规则全部独立拆分维护，改版后我们会在收到反馈后尽快更新规则发版。遇到识别异常可直接发邮件至 <a href="mailto:alannoon@qq.com">alannoon@qq.com</a>，附上对应平台名称即可。</p>
+          </details>
+          <details class="faq-item">
+            <summary>离线激活码换电脑还能用吗？</summary>
+            <p>可以。激活码本身不绑定设备硬件信息，更换浏览器或电脑时重新粘贴同一枚激活码即可继续使用（请勿公开传播个人激活码）。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 <strong>NOON Lab</strong> · 言迹 AI 导出 v1.0.0</div>
+      <div class="footer-links">
+        <a href="privacy.html">隐私政策</a>
+        <a href="THIRD_PARTY_LICENSES.md">开源许可声明</a>
+        <a href="mailto:alannoon@qq.com">联系邮箱：alannoon@qq.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私政策 - 言迹 AI 导出（NOON Lab）</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      background: #F8FAFC;
+      color: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      line-height: 1.75;
+    }
+    .doc {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 36px 40px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    .meta { font-size: 13.5px; color: #64748B; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #E2E8F0; }
+    h2 { margin: 26px 0 8px; font-size: 18px; color: #1D4ED8; }
+    p, li { font-size: 15px; color: #334155; }
+    ul { padding-left: 20px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    th, td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; }
+    th { background: #F1F5F9; color: #0F172A; }
+    a { color: #1D4ED8; }
+    .back { display: inline-block; margin-top: 24px; font-size: 14px; }
+    @media (max-width: 640px) { .doc { padding: 24px 20px; } }
+  </style>
+</head>
+<body>
+  <main class="doc">
+    <h1>隐私政策（Privacy Policy）</h1>
+    <div class="meta">
+      产品名称：言迹 AI 导出（ai-chat-export-pro） · 发布者：NOON Lab · 生效日期：2026 年 12 月 30 日
+    </div>
+
+    <p>
+      本隐私政策如实说明浏览器扩展「言迹 AI 导出」在安装与使用过程中如何处理数据。本扩展的设计原则是<strong>纯本地处理、零服务端收集</strong>。
+    </p>
+
+    <h2>一、我们不收集的数据</h2>
+    <ul>
+      <li>我们<strong>不收集、不上传、不存储、不出售</strong>你在 DeepSeek、豆包、Kimi、腾讯元宝、通义千问、ChatGPT、Gemini 等平台上的任何对话内容、提问、回答、附件或页面截图。</li>
+      <li>我们<strong>不收集</strong>你的姓名、账号、Cookie、登录凭据、IP 地址、浏览历史或设备唯一标识符。</li>
+      <li>本扩展<strong>不包含</strong>任何第三方统计分析 SDK、广告跟踪脚本或远程加载的可执行 JavaScript 代码。</li>
+    </ul>
+
+    <h2>二、本地存储的数据（仅留在你的浏览器中）</h2>
+    <p>为实现核心功能，扩展使用浏览器本地 <code>chrome.storage.local</code> 仅保存以下 3 项最小数据：</p>
+    <ul>
+      <li><strong>界面偏好</strong>：是否包含“思考过程”以及上次选用的 Word 排版模板名称。</li>
+      <li><strong>每日免费额度计数</strong>：当天日期字符串（如 <code>2026-12-30</code>）和已导出的免费 Word 次数，用于实现每日 3 次免费额度及次日自动重置。</li>
+      <li><strong>Pro 激活码（如你主动激活）</strong>：你自行粘贴的离线签名激活码字符串，仅在本地通过 Web Crypto API（ECDSA P-256 公钥）完成验签，不会发送给任何服务器。</li>
+    </ul>
+
+    <h2>三、权限用途说明</h2>
+    <table>
+      <thead>
+        <tr><th>权限 / 域名</th><th>具体用途</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>storage</code></td><td>在本地保存偏好设置、当日免费导出计数与可选激活码。</td></tr>
+        <tr><td><code>activeTab</code></td><td>当你点击插件弹窗按钮时，与当前标签页的对话大纲面板通信。</td></tr>
+        <tr><td>7 个指定 AI 平台域名（如 <code>chat.deepseek.com</code> 等）</td><td>仅在这些页面注入右侧大纲导航与本地导出模块，不会访问其他网站。</td></tr>
+      </tbody>
+    </table>
+
+    <h2>四、第三方收款说明</h2>
+    <p>
+      如果你自愿通过<strong>爱发电（Afdian）</strong>等第三方平台赞助支持 NOON Lab 并获取 Pro 激活码，订单与付款信息由对应支付平台按其自身隐私政策处理。本扩展本身不接触你的银行卡、支付宝、微信支付或其他付款凭据。
+    </p>
+
+    <h2>五、数据删除与联系方式</h2>
+    <p>
+      卸载本扩展或清除扩展本地数据即可彻底删除全部本地记录。如对本隐私政策或数据安全有任何疑问，请联系：
+    </p>
+    <ul>
+      <li>发布者：NOON Lab</li>
+      <li>联系邮箱：<a href="mailto:alannoon@qq.com">alannoon@qq.com</a></li>
+      <li>产品主页：<a href="https://noon-lab.github.io/ai-chat-export-pro/">https://noon-lab.github.io/ai-chat-export-pro/</a></li>
+    </ul>
+
+    <a href="index.html" class="back">← 返回产品介绍页</a>
+  </main>
+</body>
+</html>

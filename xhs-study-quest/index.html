@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>词斩闯关 · WordQuest — 小红书离线背单词闯关小工具</title>
+  <meta name="description" content="把四六级与考研高频 2,200 词做成 10 词一回合的连击闯关游戏。纯前端离线运行，无广告、不上传学习记录。NOON Lab 出品。">
+  <meta property="og:title" content="词斩闯关 · WordQuest — 考研四六级离线背词小工具">
+  <meta property="og:description" content="免费体验前 2 关共 100 词；完整版一次买断 ¥9.9，解锁 2,200 词、错题地狱模式、4 套陪伴主题皮肤与 8 枚徽章。">
+  <style>
+    :root {
+      --bg: #fff7ed;
+      --bg-2: #ffedd5;
+      --surface: #ffffff;
+      --surface-soft: #fff1e6;
+      --ink: #1e293b;
+      --muted: #475569;
+      --primary: #f97316;
+      --primary-dark: #c2410c;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #dc2626;
+      --border: #fed7aa;
+      --shadow: rgba(154, 52, 18, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg) 0%, #fffdf9 45%, var(--bg-2) 100%);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 19px; color: var(--ink); }
+    .brand img { width: 42px; height: 42px; border-radius: 12px; border: 2px solid var(--border); }
+    .nav-links { display: flex; gap: 18px; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+
+    .hero {
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 36px; align-items: center;
+      padding: 36px 0 56px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; padding: 5px 14px;
+      border-radius: 999px; background: var(--surface); border: 2px solid var(--border);
+      font-size: 13px; font-weight: 700; color: var(--primary-dark); margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.18; margin: 0 0 16px; letter-spacing: -0.02em; }
+    h1 span { color: var(--primary-dark); }
+    .lead { font-size: 17px; color: var(--muted); margin: 0 0 26px; max-width: 52ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 24px; border-radius: 16px; font-weight: 800; font-size: 15px;
+      border: 2px solid transparent; transition: transform 120ms ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--primary); border-color: var(--primary-dark); color: #fff;
+      box-shadow: 0 5px 0 var(--primary-dark);
+    }
+    .btn-secondary {
+      background: var(--surface); border-color: var(--border); color: var(--ink);
+      box-shadow: 0 4px 0 var(--border);
+    }
+    .hero-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+    .phone-stage { display: flex; gap: 16px; justify-content: center; align-items: flex-end; }
+    .phone-frame {
+      width: 224px; background: #1e293b; border-radius: 34px; padding: 9px;
+      box-shadow: 0 18px 36px var(--shadow); border: 2px solid #334155;
+    }
+    .phone-frame.alt { width: 186px; margin-bottom: 18px; opacity: 0.96; }
+    .phone-frame img { width: 100%; border-radius: 26px; display: block; }
+
+    section { padding: 48px 0; }
+    h2 { font-size: 28px; margin: 0 0 10px; text-align: center; }
+    .section-sub { text-align: center; color: var(--muted); margin: 0 auto 30px; max-width: 58ch; }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card {
+      background: var(--surface); border: 2.5px solid var(--border); border-radius: 24px;
+      padding: 24px; box-shadow: 0 6px 0 var(--border), 0 14px 28px var(--shadow);
+    }
+    .card.good { border-color: #86efac; box-shadow: 0 6px 0 #86efac, 0 14px 28px rgba(21, 128, 61, 0.1); }
+    .card h3 { margin: 0 0 12px; font-size: 19px; }
+    .card ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    .card li { margin-bottom: 8px; }
+
+    .shot-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .shot-card {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 22px;
+      padding: 10px; text-align: center; box-shadow: 0 4px 0 var(--border);
+    }
+    .shot-card img { width: 100%; border-radius: 14px; display: block; border: 1px solid #f1e4d6; }
+    .shot-card span { display: block; font-size: 13px; font-weight: 700; margin-top: 8px; color: var(--ink); }
+
+    .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 820px; margin: 0 auto; }
+    .price-card {
+      background: var(--surface); border: 2.5px solid var(--border); border-radius: 24px;
+      padding: 28px; box-shadow: 0 6px 0 var(--border);
+    }
+    .price-card.pro { border-color: var(--accent); box-shadow: 0 6px 0 var(--accent-dark); }
+    .price { font-size: 38px; font-weight: 800; margin: 8px 0 4px; color: var(--ink); }
+    .price small { font-size: 15px; font-weight: 600; color: var(--muted); }
+    .price-list { list-style: none; padding: 0; margin: 16px 0 22px; }
+    .price-list li { padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 15px; }
+    .price-list li:last-child { border-bottom: 0; }
+
+    .privacy-box {
+      background: var(--surface); border: 2.5px solid #86efac; border-radius: 24px;
+      padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;
+    }
+    .faq-grid { display: grid; gap: 14px; max-width: 780px; margin: 0 auto; }
+    .faq-item {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 18px; padding: 18px 20px;
+    }
+    .faq-item h3 { margin: 0 0 6px; font-size: 16px; }
+    .faq-item p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    footer {
+      border-top: 2px solid var(--border); padding: 28px 0 40px; text-align: center;
+      color: var(--muted); font-size: 14px;
+    }
+    @media (max-width: 820px) {
+      .hero, .compare-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .shot-strip { grid-template-columns: repeat(2, 1fr); }
+      .phone-frame.alt { display: none; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="assets/icons/icon-128.png" alt="词斩闯关图标">
+        <span>词斩闯关 · WordQuest</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">玩法亮点</a>
+        <a href="#pricing">免费 / 完整版</a>
+        <a href="#faq">常见问题</a>
+        <a href="./privacy.html">隐私政策</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div>
+        <div class="pill">小红书小工具 · 纯离线沙箱 H5</div>
+        <h1>背单词总在第 3 天弃坑？<br>换成<span> 10 词连击闯关</span>试试</h1>
+        <p class="lead">把四六级与考研高频核心词装进手机竖屏单手闯关里：有倒计时、连击升调音效、4 只伴学搭子、自动错题本，还有一键生成的 3:4 打卡海报。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#pricing">在小红书体验免费版</a>
+          <a class="btn btn-secondary" href="#features">看实机界面</a>
+        </div>
+        <div class="hero-note">免费版包体仅 365 KB · 完整版仅 472 KB · 无服务器、无开屏广告。</div>
+      </div>
+      <div class="phone-stage">
+        <div class="phone-frame">
+          <img src="assets/screenshots/quiz.png" alt="词斩闯关答题实机截图">
+        </div>
+        <div class="phone-frame alt">
+          <img src="assets/screenshots/home-night.png" alt="深夜台灯主题实机截图">
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>同样背 100 个词，体感差在哪里</h2>
+      <p class="section-sub">不堆复杂功能，只解决“点开不想刷、刷完记不住、没有坚持正反馈”这三件事。</p>
+      <div class="compare-grid">
+        <div class="card">
+          <h3>以前刷词表</h3>
+          <ul>
+            <li>一屏密密麻麻 A–Z 词表，看到 abandon 就想关掉</li>
+            <li>开屏广告、签到弹窗、社区打卡任务比背词还累</li>
+            <li>答错直接划走，过两天再见到还是不认识</li>
+            <li>需要注册手机号、绑定微信、占几十 MB 内存</li>
+          </ul>
+        </div>
+        <div class="card good">
+          <h3>打开词斩闯关</h3>
+          <ul>
+            <li>按四六级 / 考研三库重叠频率排序，A–Z 打散每回合 10 词</li>
+            <li>点开小工具秒加载，全程离线无广告，单手拇指顺畅点选</li>
+            <li>答错自动收进本地错题本，按艾宾浩斯节奏提醒并在地狱模式复活</li>
+            <li>自带 4 套陪伴皮肤与 3:4 战绩海报，打卡晒图不用再 P 图</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>实机界面一览（390×844 竖屏实测）</h2>
+      <p class="section-sub">以下均为本机无头渲染的真实运行截图，非概念稿。</p>
+      <div class="shot-strip">
+        <div class="shot-card">
+          <img src="assets/screenshots/home.png" alt="闯关首页">
+          <span>闯关首页与艾宾浩斯曲线</span>
+        </div>
+        <div class="shot-card">
+          <img src="assets/screenshots/quiz.png" alt="答题连击">
+          <span>10 词连击答题（含 IPA 音标）</span>
+        </div>
+        <div class="shot-card">
+          <img src="assets/screenshots/skins.png" alt="主题皮肤">
+          <span>4 套陪伴主题皮肤即时切换</span>
+        </div>
+        <div class="shot-card">
+          <img src="assets/screenshots/poster-modal.png" alt="打卡海报">
+          <span>Canvas 生成 3:4 打卡海报</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>双版本定价透明</h2>
+      <p class="section-sub">按小红书小工具官方买断规范拆分为免费体验版与付费完整版，先试后买，一次买断无续费。</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <strong>免费体验版</strong>
+          <div class="price">¥0 <small>永久免费</small></div>
+          <ul class="price-list">
+            <li>前 2 大关共 100 个三库重叠高频词</li>
+            <li>完整 10 词连击闯关与本地合成音效</li>
+            <li>本地错题本与基础统计</li>
+            <li>3:4 战绩打卡海报生成与保存</li>
+            <li>橘子汽水默认主题（橘宝陪背）</li>
+          </ul>
+          <a class="btn btn-secondary" style="width:100%;" href="#faq">小红书搜「词斩闯关」体验</a>
+        </div>
+        <div class="price-card pro">
+          <strong>付费完整版（PRO）</strong>
+          <div class="price">¥9.9 <small>一次买断</small></div>
+          <ul class="price-list">
+            <li>全部 44 大关 · 2,200 个高频真题词（核心/六级/考研三卷）</li>
+            <li>错题复活地狱模式（6 秒限速 · 3 条命）</li>
+            <li>完整艾宾浩斯本地复习提醒与曲线统计</li>
+            <li>全部 4 套陪伴主题皮肤（含深夜台灯暗色模式）</li>
+            <li>全部 8 枚荣誉成就徽章收集</li>
+          </ul>
+          <a class="btn btn-primary" style="width:100%;" href="#faq">小红书站内买断 · 无站外付费</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="privacy-box">
+        <div>
+          <h3 style="margin:0 0 6px;">纯本地离线运行，零数据上传</h3>
+          <p style="margin:0;color:var(--muted);font-size:15px;">没有自建后端、不申请通讯录或定位、不收集个人隐私。你的闯关记录、错题本和连续打卡天数只存在你的手机容器本地存储里。</p>
+        </div>
+        <a class="btn btn-secondary" href="./privacy.html">查看完整隐私政策</a>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>常见问题</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>词库来源合法吗？准确率怎么样？</h3>
+          <p>词条释义与高频搭配整理自 BSD 3-Clause 开源项目 <code>KyleBing/english-vocabulary</code>（四级/六级/考研词表），美式音标匹配自 MIT 开源项目 <code>open-dict-data/ipa-dict</code>，并按三库交集与短语密度做了去重清洗。完整许可证见仓库 <code>THIRD_PARTY_LICENSES.md</code>。</p>
+        </div>
+        <div class="faq-item">
+          <h3>付费完整版怎么买？会不会自动续费？</h3>
+          <p>100% 走小红书官方小工具站内买断支付，¥9.9 一次买断，没有订阅和自动扣费，也不引导加微信或跳站外付款。</p>
+        </div>
+        <div class="faq-item">
+          <h3>没网或在地铁上能刷吗？</h3>
+          <p>可以。词库、音标、样式、图标和合成音效全部打进本地离线包（完整版仅 472 KB），打开即刷。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>NOON Lab</strong> · 词斩闯关 v1.0.0 · 联系与反馈：<a href="mailto:alannoon@qq.com">alannoon@qq.com</a> · <a href="./privacy.html">隐私政策</a><br>
+      <span style="font-size:12px;">默认托管路径模板：https://noon-lab.github.io/xhs-study-quest/</span>
+    </footer>
+  </div>
+</body>
+</html>

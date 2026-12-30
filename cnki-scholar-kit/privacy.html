@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>隐私政策 — 知研助手 CNKI Scholar Kit（NOON Lab）</title>
+  <style>
+    :root {
+      --navy: #0F3A68;
+      --teal: #0D9488;
+      --paper: #F7F6F1;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #D9E2EC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+    header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+    .hdr-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .hdr-inner a { color: var(--navy); font-weight: 600; text-decoration: none; }
+    main {
+      max-width: 820px;
+      margin: 34px auto 60px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 40px;
+    }
+    @media (max-width: 640px) {
+      main { margin: 18px 14px 40px; padding: 24px 20px; }
+    }
+    h1 { margin: 0 0 8px; color: var(--navy); font-size: 26px; }
+    .meta { margin: 0 0 24px; color: var(--muted); font-size: 13.5px; }
+    h2 { margin: 28px 0 10px; color: var(--navy); font-size: 18px; border-left: 4px solid var(--teal); padding-left: 10px; }
+    p, li { color: #1E293B; }
+    ul { padding-left: 20px; }
+    code {
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: #F1F5F9;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: var(--navy);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #F8FAFC; color: var(--navy); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding-bottom: 36px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr-inner">
+      <a href="index.html">← 返回知研助手主页</a>
+      <span>NOON Lab · 隐私政策</span>
+    </div>
+  </header>
+
+  <main>
+    <h1>知研助手 CNKI Scholar Kit 隐私政策</h1>
+    <p class="meta">生效日期：2026 年 12 月 30 日 · 发布者：NOON Lab · 联系邮箱：<a href="mailto:alannoon@qq.com">alannoon@qq.com</a></p>
+
+    <p>知研助手（CNKI Scholar Kit）是一款纯前端、本地优先的浏览器扩展（Manifest V3）。我们没有自建后端服务器，不收集、不存储、不出售任何用户的个人身份信息、浏览历史、账号 Cookie 或学术文献正文。</p>
+
+    <h2>一、我们处理的本地数据</h2>
+    <p>扩展运行过程中，以下数据仅保存在你本机浏览器的 <code>chrome.storage.local</code> 中，不会发送给 NOON Lab 或任何第三方统计平台：</p>
+    <ul>
+      <li>你在设置页选择的重命名模板、作者截断人数、是否包含 DOI 等偏好设置；</li>
+      <li>你在知网、Google Scholar 或 arXiv 页面主动勾选加入的文献元数据（题名、作者、期刊、年份、页码、DOI/arXiv ID、摘要、关键词、链接与 PDF 可用状态）；</li>
+      <li>用于匹配下载重命名的临时记录（仅在本地保留不超过 10 分钟，最多 30 条，下载触发后立即清除）；</li>
+      <li>你输入的 Pro 版离线激活码及其本地 ECDSA P-256 验签状态；</li>
+      <li>（可选）你自行填入的 BYOK AI 接口地址、模型名称与 API Key。</li>
+    </ul>
+
+    <h2>二、扩展权限说明</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>权限项</th>
+          <th>实际用途</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>downloads</code></td>
+          <td>在你点击合法 PDF 下载链接或主动发起队列下载时，按你设定的模板重命名文件。</td>
+        </tr>
+        <tr>
+          <td><code>storage</code></td>
+          <td>在本地保存文献清单、格式偏好、临时重命名匹配表及离线激活状态。</td>
+        </tr>
+        <tr>
+          <td><code>activeTab</code></td>
+          <td>仅响应你在当前学术页面的主动交互。</td>
+        </tr>
+        <tr>
+          <td><code>host_permissions</code></td>
+          <td>仅限 <code>*.cnki.net</code>、<code>*.cnki.com.cn</code>、<code>scholar.google.com</code>、<code>scholar.google.com.hk</code> 与 <code>arxiv.org</code>，用于标注 PDF 可用状态及提取当前可见页面元数据。</td>
+        </tr>
+        <tr>
+          <td><code>optional_host_permissions</code></td>
+          <td>默认不授予任何其他网站权限。仅当你主动启用并点击「BYOK AI 提炼三列」时，扩展才会向浏览器申请你所填写的单个 <code>https://</code> API 域名访问权限。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>三、可选第三方数据流向（仅在你主动触发时）</h2>
+    <ul>
+      <li><strong>BYOK AI 提炼功能（默认关闭）</strong>：如果你自行填入 DeepSeek 或其他 OpenAI 兼容服务商的 API Key 并点击「BYOK AI 提炼三列」，浏览器会将清单中对应文献的<strong>题名与摘要</strong>直接发送到你填写的服务商地址，用于生成「研究方法 / 核心结论 / 局限性」三列。该请求不经过 NOON Lab 服务器；数据处理受对应 AI 服务商的隐私政策约束。</li>
+      <li><strong>赞助与激活码获取（站外）</strong>：Pro 版激活码通过爱发电等第三方平台完成支持后发放，扩展本体不含任何支付脚本或追踪代码；激活码校验完全在浏览器本地离线完成。</li>
+    </ul>
+
+    <h2>四、合规声明</h2>
+    <p>知研助手不绕过任何学术网站的付费墙、登录鉴权或验证码机制，不导出或传输用户 Cookie。本扩展仅辅助处理用户本人已具备合法访问权限的页面元数据与原生下载文件命名。</p>
+
+    <h2>五、数据删除与联系方式</h2>
+    <p>你可以随时在扩展「工作台 / 设置」页点击「清空清单」或「移除激活码」，或卸载扩展以彻底删除所有本地存储的数据。如对本隐私政策有任何疑问、建议或发现安全问题，请邮件联系 NOON Lab：<a href="mailto:alannoon@qq.com">alannoon@qq.com</a>。</p>
+  </main>
+
+  <footer>© 2026 NOON Lab · https://noon-lab.github.io/cnki-scholar-kit/privacy.html</footer>
+</body>
+</html>

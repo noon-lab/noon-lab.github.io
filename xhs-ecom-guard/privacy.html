@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策 - 词盾 EcomGuard（NOON Lab）</title>
+  <meta name="description" content="词盾 EcomGuard 浏览器扩展隐私政策：纯本地运行，不收集、不上传任何文案、浏览记录或个人信息。">
+  <link rel="icon" type="image/png" href="assets/icon-128.png">
+  <style>
+    body {
+      margin: 0; background: #f8fafc; color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 15px; line-height: 1.75;
+    }
+    .wrap { max-width: 780px; margin: 40px auto; padding: 36px 32px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .meta { color: #64748b; font-size: 13.5px; margin-bottom: 28px; }
+    h2 { margin: 28px 0 8px; font-size: 18px; color: #0f172a; }
+    p, li { color: #334155; }
+    ul { padding-left: 20px; }
+    code { background: #f1f5f9; padding: 1px 6px; border-radius: 5px; font-size: 13.5px; }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .back { display: inline-block; margin-bottom: 18px; font-size: 14px; font-weight: 600; }
+    @media (max-width: 640px) { .wrap { margin: 0; border: none; border-radius: 0; padding: 24px 18px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="index.html">← 返回词盾 EcomGuard 首页</a>
+    <h1>隐私政策（Privacy Policy）</h1>
+    <div class="meta">适用产品：词盾 EcomGuard 浏览器扩展（Manifest V3）及在线体验页 · 发布者：NOON Lab · 生效日期：2026 年 12 月 30 日</div>
+
+    <h2>1. 核心承诺：不收集、不上传用户内容</h2>
+    <p>词盾 EcomGuard 为纯前端本地工具。您粘贴到扩展弹窗或在线体验页中的文案，以及扩展在受支持创作后台中实时读取的编辑区文本，均仅在您的浏览器内存中完成违禁词匹配与替换操作，<strong>不会被发送至 NOON Lab 或任何第三方服务器</strong>。</p>
+    <p>我们不收集、不存储、不出售任何个人身份信息、账号密码、Cookie、浏览器历史记录或商业稿件。</p>
+
+    <h2>2. 本地存储的数据</h2>
+    <p>扩展仅通过浏览器原生 <code>chrome.storage.local</code> 在您的设备本地保存以下配置：</p>
+    <ul>
+      <li>实时检测总开关状态、变形词检测开关状态；</li>
+      <li>您勾选启用的内置词库包 ID 列表；</li>
+      <li>您自行导入的自定义 JSON 规则列表（仅在 Pro 用户主动导入时保存）；</li>
+      <li>您手动填入的离线激活码字符串（用于本地 ECDSA P-256 公钥验签）。</li>
+    </ul>
+    <p>卸载扩展或清理扩展存储后，上述数据会由浏览器直接移除。</p>
+
+    <h2>3. 权限用途说明（最小权限原则）</h2>
+    <ul>
+      <li><code>storage</code>：保存上述本地偏好与自定义词库；</li>
+      <li><code>activeTab</code> 与 <code>scripting</code>：仅在您主动点击扩展图标并触发「抓取当前页/选区」时，临时读取当前标签页选区或可编辑框文本，供本地违禁词体检使用；</li>
+      <li>定向站点脚本注入：仅在以下 7 个创作者与电商后台域名启用自动检测：<code>creator.xiaohongshu.com</code>、<code>mp.weixin.qq.com</code>、<code>myseller.taobao.com</code>、<code>item.upload.taobao.com</code>、<code>sell.publish.tmall.com</code>、<code>mms.pinduoduo.com</code>、<code>fxg.jinritemai.com</code>。</li>
+    </ul>
+    <p>本扩展不申请 <code>&lt;all_urls&gt;</code>、<code>cookies</code>、<code>webRequest</code> 或浏览历史权限，也不包含任何远程托管的可执行 JavaScript 或第三方埋点脚本。</p>
+
+    <h2>4. 第三方赞赏与激活码说明</h2>
+    <p>如您自愿通过爱发电（Afdian）支持开发者并获赠 Pro 版离线激活码，付款与账号信息由爱发电平台依其自身隐私政策处理。词盾扩展本身不接收您的支付账号或交易记录；激活码校验完全在浏览器本地离线完成。</p>
+
+    <h2>5. 合规免责声明</h2>
+    <p>词盾 EcomGuard 提供的违禁词标红、法规依据提示及平替词建议，基于公开法规条文与平台常见规范整理，仅供内容发布前自查参考，不构成正式法律意见。最终发布内容请结合实际产品资质、类目规则及主管机关要求核实。</p>
+
+    <h2>6. 联系我们</h2>
+    <p>如果您对本隐私政策或扩展权限有任何疑问、误报反馈或定制需求，请通过邮箱联系 NOON Lab：<a href="mailto:alannoon@qq.com">alannoon@qq.com</a>。</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>词盾 EcomGuard - 小红书违禁词检测在线工具与电商广告法实时平替扩展</title>
+  <meta name="description" content="纯前端本地运行，文案不上传服务器。支持小红书创作者平台、微信公众号、千牛/淘宝/拼多多/抖店实时标红广告法极限词与限流敏感词，点击一键替换为安全平替词。内置 300 条免费规则与 5 大行业共 615 条词库。">
+  <meta property="og:title" content="词盾 EcomGuard - 小红书与电商广告法违禁词实时检测平替">
+  <meta property="og:description" content="边写边标红广告法违禁词与限流词，点击一键平替。纯本地运行，零上传。">
+  <meta property="og:image" content="https://noon-lab.github.io/xhs-ecom-guard/assets/hero-banner.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/icon-128.png">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --fg: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #ea580c;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --orange: #d97706;
+      --orange-bg: #fffbeb;
+      --orange-border: #fde68a;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --radius: 14px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, textarea, select, input { font-family: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--fg); font-weight: 700; font-size: 16px; }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; display: block; }
+    .brand span.en { font-weight: 500; font-size: 13px; color: var(--subtle); margin-left: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--muted); white-space: nowrap; }
+    .nav-links a:hover { color: var(--fg); text-decoration: none; }
+    .nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: #fff; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 11px 20px; border-radius: 10px; font-size: 14.5px; font-weight: 600;
+      border: 1px solid transparent; transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+      text-decoration: none; white-space: nowrap;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.24); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: #fff; color: var(--fg); border-color: var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-sm { padding: 8px 14px; font-size: 13.5px; border-radius: 8px; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: #047857; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 40px;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(16, 185, 129, 0.08), transparent 42%),
+        radial-gradient(circle at 14% 24%, rgba(37, 99, 235, 0.07), transparent 38%),
+        var(--bg);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12.5px; font-weight: 600; color: var(--green);
+      background: var(--green-bg); border: 1px solid var(--green-border);
+      padding: 4px 11px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.22; letter-spacing: -0.02em; color: var(--fg);
+    }
+    .hero-desc {
+      margin: 0 0 24px; color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 520px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--subtle);
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .hero-visual {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 10px; box-shadow: var(--shadow-md);
+    }
+    .hero-visual img {
+      width: 100%; height: auto; display: block; border-radius: 12px;
+    }
+
+    /* Section base */
+    section { padding: 56px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 30px; }
+    .section-head h2 {
+      margin: 0 0 10px; font-size: clamp(22px, 2.8vw, 30px);
+      line-height: 1.3; letter-spacing: -0.015em;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* Live Demo Workbench */
+    .demo-section { padding-top: 24px; }
+    .demo-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; box-shadow: var(--shadow-md); overflow: hidden;
+    }
+    .demo-topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 20px; background: #f8fafc; border-bottom: 1px solid var(--border);
+    }
+    .demo-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pack-pills { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 20px; border-bottom: 1px solid #f1f5f9; }
+    .pack-chip {
+      border: 1px solid var(--border); background: #fff; color: var(--muted);
+      border-radius: 999px; padding: 4px 11px; font-size: 12.5px; font-weight: 600;
+      transition: all 0.14s;
+    }
+    .pack-chip.active { background: #eff6ff; color: var(--primary); border-color: #93c5fd; }
+    .demo-body {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 0;
+    }
+    .demo-left { padding: 18px 20px; border-right: 1px solid var(--border); }
+    .demo-right { padding: 18px 20px; background: #fafbfd; display: flex; flex-direction: column; max-height: 460px; }
+    .demo-label-row {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; color: var(--muted);
+    }
+    textarea.demo-input {
+      width: 100%; min-height: 156px; padding: 12px 14px;
+      border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; line-height: 1.65;
+      color: var(--fg); resize: vertical; background: #fff;
+    }
+    .demo-preview-label { font-size: 12.5px; font-weight: 600; color: var(--subtle); margin: 14px 0 6px; }
+    .demo-preview {
+      min-height: 98px; max-height: 156px; overflow-y: auto;
+      padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px;
+      background: #f8fafc; font-size: 14px; line-height: 1.75; white-space: pre-wrap; word-break: break-word;
+    }
+    mark.hl-red {
+      background: rgba(220, 38, 38, 0.15); color: #991b1b;
+      border-bottom: 2px wavy var(--red); border-radius: 3px; padding: 0 2px;
+    }
+    mark.hl-orange {
+      background: rgba(217, 119, 6, 0.16); color: #92400e;
+      border-bottom: 2px wavy var(--orange); border-radius: 3px; padding: 0 2px;
+    }
+    .demo-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .score-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .stat-badge {
+      padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    }
+    .sb-score { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; }
+    .sb-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .sb-orange { background: var(--orange-bg); color: #b45309; border: 1px solid var(--orange-border); }
+    .demo-hits { overflow-y: auto; display: flex; flex-direction: column; gap: 9px; padding-right: 4px; }
+    .hit-card {
+      background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--red);
+      border-radius: 10px; padding: 10px 12px;
+    }
+    .hit-card.orange { border-left-color: var(--orange); }
+    .hit-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .hit-word { font-weight: 700; color: var(--red); font-size: 14px; }
+    .hit-card.orange .hit-word { color: #b45309; }
+    .hit-cat { font-size: 11.5px; color: var(--subtle); background: #f1f5f9; padding: 2px 7px; border-radius: 4px; }
+    .hit-basis { font-size: 12px; color: var(--subtle); margin: 4px 0 7px; }
+    .hit-reps { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rep-chip {
+      border: 1px solid var(--green-border); background: var(--green-bg); color: #047857;
+      border-radius: 6px; padding: 4px 9px; font-size: 12px; font-weight: 600;
+      transition: background 0.14s;
+    }
+    .rep-chip:hover { background: #d1fae5; }
+    .demo-empty {
+      padding: 36px 14px; text-align: center; color: var(--green);
+      background: var(--green-bg); border: 1px dashed var(--green-border); border-radius: 10px; font-size: 14px;
+    }
+    .demo-foot-note {
+      padding: 10px 20px; border-top: 1px solid var(--border); background: #f8fafc;
+      font-size: 12.5px; color: var(--subtle); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
+
+    /* Comparison */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .compare-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .compare-card.old { border-top: 3px solid #94a3b8; }
+    .compare-card.new { border-top: 3px solid var(--green); }
+    .compare-card h3 { margin: 0 0 12px; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+    .compare-card ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    .compare-card li { margin-bottom: 8px; }
+
+    /* Features */
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; box-shadow: var(--shadow-sm);
+    }
+    .icon-box {
+      width: 38px; height: 38px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 12px; background: #eff6ff; color: var(--primary);
+    }
+    .icon-box.green { background: var(--green-bg); color: var(--green); }
+    .icon-box.orange { background: var(--orange-bg); color: var(--orange); }
+    .feature-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* Trust Strip */
+    .trust-card {
+      background: #0f172a; color: #f8fafc; border-radius: 18px; padding: 30px 32px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center;
+    }
+    .trust-card h2 { margin: 0 0 8px; font-size: 23px; }
+    .trust-card p { margin: 0; color: #cbd5e1; font-size: 14.5px; }
+    .perm-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .perm-pill {
+      padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16); color: #e2e8f0;
+    }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px 24px; display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
+    }
+    .price-card.featured {
+      border-color: var(--primary); border-width: 2px;
+      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.12);
+    }
+    .price-tag {
+      display: inline-block; align-self: flex-start; font-size: 11.5px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; background: #eff6ff; color: var(--primary); margin-bottom: 10px;
+    }
+    .price-card h3 { margin: 0 0 4px; font-size: 18px; }
+    .price-num { font-size: 32px; font-weight: 800; color: var(--fg); margin: 8px 0 4px; letter-spacing: -0.02em; }
+    .price-num small { font-size: 14px; font-weight: 500; color: var(--subtle); }
+    .price-sub { font-size: 13px; color: var(--subtle); margin-bottom: 16px; }
+    .price-card ul { margin: 0 0 22px; padding-left: 18px; color: var(--muted); font-size: 14px; flex: 1; }
+    .price-card li { margin-bottom: 8px; }
+
+    /* FAQ */
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details.faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px;
+    }
+    details.faq-item summary {
+      font-weight: 700; font-size: 15px; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-size: 18px; color: var(--subtle); font-weight: 500; }
+    details.faq-item[open] summary::after { content: "−"; color: var(--primary); }
+    details.faq-item p { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 36px; background: #fff;
+      font-size: 13.5px; color: var(--subtle);
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(10px);
+      background: #0f172a; color: #fff; padding: 9px 18px; border-radius: 999px;
+      font-size: 13.5px; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 60;
+      max-width: calc(100vw - 32px); text-align: center;
+    }
+    .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 920px) {
+      .hero-grid, .demo-body, .compare-grid, .trust-card { grid-template-columns: 1fr; }
+      .feature-grid, .pricing-grid { grid-template-columns: 1fr 1fr; }
+      .demo-left { border-right: none; border-bottom: 1px solid var(--border); }
+      .perm-list { justify-content: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .nav-links a.hide-sm { display: none; }
+      .brand span.en { display: none; }
+      .nav-links { gap: 10px; }
+      .feature-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 32px; }
+      section { padding: 40px 0; }
+      .trust-card { padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/icon-128.png" alt="词盾 EcomGuard 图标">
+        <span>词盾<span class="en">EcomGuard</span></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#demo" class="hide-sm">在线体检</a>
+        <a href="#features" class="hide-sm">核心功能</a>
+        <a href="#pricing" class="hide-sm">价格方案</a>
+        <a href="#faq" class="hide-sm">常见问题</a>
+        <a class="btn btn-primary btn-sm" href="#pricing">免费安装 / Pro</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 2L4 5.5v6.2c0 5 3.4 9.6 8 10.8 4.6-1.2 8-5.8 8-10.8V5.5L12 2z"/><path d="M9 12l2 2 4-4"/></svg>
+            纯浏览器本地运行 · 文案不上传服务器
+          </div>
+          <h1>发笔记、上架商品，<br>写完顺手查完违禁词</h1>
+          <p class="hero-desc">直接在小红书创作者中心、公众号、千牛/淘宝、拼多多、抖店后台实时标红广告法极限词与限流敏感词。鼠标点一下，就能换成不影响种草力的安全说法。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demo">直接在线免费体验</a>
+            <a class="btn btn-outline" href="#pricing">获取 Edge 扩展包 (v1.0.0)</a>
+          </div>
+          <div class="hero-meta">
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              免费版永久开放 300 条通用规则
+            </span>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              不申请 &lt;all_urls&gt; / Cookies
+            </span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/hero-banner.png" alt="词盾 EcomGuard 将红色与橙色高危词卡片拦截并转化为绿色合规表达的示意图">
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Free Checker -->
+    <section id="demo" class="demo-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>免安装，直接在线体检你的文案</h2>
+          <p>本体验区复用与浏览器扩展完全相同的本地 Aho-Corasick 检测引擎（615 条内置规则全开放试用），你的文字不会离开当前浏览器。</p>
+        </div>
+
+        <div class="demo-card">
+          <div class="demo-topbar">
+            <div class="demo-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+              小红书 / 电商违禁词实时检测工作台
+            </div>
+            <div class="demo-controls">
+              <button class="btn btn-outline btn-sm" id="demo-sample-xhs">小红书美妆示例</button>
+              <button class="btn btn-outline btn-sm" id="demo-sample-ecom">电商标题示例</button>
+              <button class="btn btn-outline btn-sm" id="demo-clear">清空</button>
+            </div>
+          </div>
+
+          <div class="pack-pills" id="demo-packs" aria-label="切换词库包"></div>
+
+          <div class="demo-body">
+            <div class="demo-left">
+              <div class="demo-label-row">
+                <label for="demo-text"><strong>待体检文案</strong>（支持保留换行与 Emoji）</label>
+                <span id="demo-char-count">0 字</span>
+              </div>
+              <textarea id="demo-text" class="demo-input" placeholder="把你的小红书笔记、商品标题或公众号正文粘贴到这里..."></textarea>
+
+              <div class="demo-preview-label">分级标红预览（红 = 法规/严重风险，橙 = 平台易限流）</div>
+              <div class="demo-preview" id="demo-preview"></div>
+
+              <div class="demo-toolbar">
+                <button class="btn btn-green btn-sm" id="demo-replace-all">一键全部平替</button>
+                <button class="btn btn-outline btn-sm" id="demo-copy">复制替换后文案</button>
+                <span style="font-size:12px;color:#64748b;" id="demo-hint"></span>
+              </div>
+            </div>
+
+            <div class="demo-right">
+              <div class="score-summary">
+                <span class="stat-badge sb-score" id="demo-score">合规分 100</span>
+                <span class="stat-badge sb-red" id="demo-red">红 0</span>
+                <span class="stat-badge sb-orange" id="demo-orange">橙 0</span>
+              </div>
+              <div class="demo-hits" id="demo-hits"></div>
+            </div>
+          </div>
+
+          <div class="demo-foot-note">
+            <span>已支持自动忽略“最新款 / 最大码 / 最近”等常见中性表述（参考市场监管总局《广告绝对化用语执法指南》）。</span>
+            <span>想在小红书 / 千牛 / 公众号编辑页边写边检？装浏览器扩展即可。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before vs After -->
+    <section id="compare">
+      <div class="container">
+        <div class="section-head">
+          <h2>少折腾来回复制粘贴</h2>
+          <p>发一条笔记、改一个商品标题，不用再开三个网页来回搬运。</p>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-card old">
+            <h3>以前用老旧网页检测站</h3>
+            <ul>
+              <li>每次写完还要全选复制到第三方网站，再手动找回原编辑页修改</li>
+              <li>满屏广告弹窗，还担心没发布的商单文案、新品卖点被传到不明服务器</li>
+              <li>只标个刺眼红框，不告诉你怎么改才既合规又不丢转化率</li>
+              <li>容易把“最新款”“最大码”“最近”等正常词一律误报</li>
+            </ul>
+          </div>
+          <div class="compare-card new">
+            <h3>装上词盾 EcomGuard 之后</h3>
+            <ul>
+              <li>直接在小红书创作者中心、公众号、千牛、拼多多、抖店输入时实时下划线提醒</li>
+              <li>纯前端本地计算，断网都能检测，不联网传输正文</li>
+              <li>每个命中词给出法条/风控依据与 2–3 个可直接点击替换的平替表达</li>
+              <li>采用原生 CSS Highlight API 与撤销栈友好改写，不破坏富文本光标</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>按真实发帖与上架场景设计</h2>
+          <p>去掉花哨概念，只保留运营和博主每天真会用到的 6 个能力。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h3>编辑页无损标红</h3>
+            <p>使用 Chromium 原生 CSS Custom Highlight API 在富文本里画波浪下划线，不往编辑器插入脏标签，不弄丢撤销历史。</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+            </div>
+            <h3>红橙分级 + 平替词</h3>
+            <p>红色提示《广告法》与严重医疗/虚假宣传风险，橙色提示平台限流敏感词，点击绿色建议词直接原地替换。</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box orange">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+            </div>
+            <h3>变形词与谐音识别</h3>
+            <p>可识别“第.一”“微*信”“V 信”等加符号或空格的规避写法，防止搬运稿件时漏网触发机审。</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            </div>
+            <h3>5 大垂直行业词库</h3>
+            <p>Pro 覆盖美妆护肤、食品保健、数码家电、教培母婴与小红书/抖音防限流专属词库，合计 615 条规则。</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg>
+            </div>
+            <h3>自定义 JSON 词库</h3>
+            <p>商家和 MCN 可把内部品牌禁提词、竞品名导出成 JSON 在团队内共享，本地导入立刻生效。</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box orange">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            </div>
+            <h3>合规自查 CSV 导出</h3>
+            <p>一键导出带 UTF-8 BOM 的自查明细表（含依据、命中片段与替换建议），方便运营存档或给品牌方审核。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Minimal Permissions -->
+    <section>
+      <div class="container">
+        <div class="trust-card">
+          <div>
+            <h2>零上传、最小权限、可离线核验</h2>
+            <p>Manifest V3 架构，不申请全站读取权限，不读取 Cookies，也不依赖任何第三方后端 API。Pro 激活码采用 ECDSA P-256 非对称公钥在本地完成验签。完整声明见 <a href="privacy.html" style="color:#6ee7b7;text-decoration:underline;">隐私政策</a>。</p>
+          </div>
+          <div class="perm-list">
+            <span class="perm-pill">storage（本地设置）</span>
+            <span class="perm-pill">activeTab（点击读取）</span>
+            <span class="perm-pill">scripting（按需抓取）</span>
+            <span class="perm-pill">7 个定向创作后台域名</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2>清楚简单的定价</h2>
+          <p>日常发帖用免费版就够；如果你是高频运营、美妆食品商家或 MCN 团队，再考虑解锁 Pro。</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <span class="price-tag" style="background:#ecfdf5;color:#059669;">永久免费</span>
+            <h3>免费基础版</h3>
+            <div class="price-num">¥0</div>
+            <div class="price-sub">无需注册，装好即用</div>
+            <ul>
+              <li>300 条通用广告法违禁词实时标红</li>
+              <li>编辑页悬停 / 弹窗单条点击平替</li>
+              <li>变形词 / 空格符号规避检测</li>
+              <li>常见中性语境自动降误报</li>
+            </ul>
+            <a class="btn btn-outline" href="mailto:alannoon@qq.com?subject=词盾EcomGuard扩展包咨询">获取安装包 / 等待商店上架</a>
+          </div>
+
+          <div class="price-card featured">
+            <span class="price-tag">推荐 · 一次买断</span>
+            <h3>Pro 个人运营版</h3>
+            <div class="price-num">¥69 <small>终身 / 或 ¥29.9/季</small></div>
+            <div class="price-sub">爱发电赞赏支持开发者并获赠离线激活码</div>
+            <ul>
+              <li>包含免费版全部功能</li>
+              <li>解锁 5 大垂直行业词库（共 615 条规则）</li>
+              <li>一键全部替换为安全平替词</li>
+              <li>自定义 JSON 禁用词库导入导出</li>
+              <li>导出发布前合规体检 CSV 报表</li>
+            </ul>
+            <a class="btn btn-primary" href="mailto:alannoon@qq.com?subject=词盾EcomGuard%20Pro激活码获取">爱发电支持 / 联系获取激活码</a>
+          </div>
+
+          <div class="price-card">
+            <span class="price-tag" style="background:#fffbeb;color:#b45309;">高客单定制</span>
+            <h3>团队 / 商家专属定制</h3>
+            <div class="price-num">¥299–999 <small>/ 次</small></div>
+            <div class="price-sub">面向中小电商团队与 MCN 机构</div>
+            <ul>
+              <li>按类目梳理专属违禁词与内部品牌禁忌词</li>
+              <li>交付可直接导入的定制 JSON 规则包</li>
+              <li>多席位离线授权激活码包（支持到期管理）</li>
+              <li>邮件直连适配新增后台编辑器选择器</li>
+            </ul>
+            <a class="btn btn-outline" href="mailto:alannoon@qq.com?subject=词盾EcomGuard团队专属词库定制">联系定制：alannoon@qq.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>常见问题</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>装这个插件会影响我的小红书或淘宝店铺账号吗？</summary>
+            <p>不会。插件只读取你当前打开编辑器里的文字做本地匹配，不抓包、不调平台私有接口、不自动发文或刷数据，也不改动平台网络请求。</p>
+          </details>
+          <details class="faq-item">
+            <summary>检测结果能保证 100% 通过平台审核或不受处罚吗？</summary>
+            <p>不能作绝对保证。广告法合规与平台审核还涉及图片文字、资质证明、商品类目与上下文语境。词盾用于发布前快速筛出常见高危词并提供更稳妥的改写参考，不构成正式法律意见。</p>
+          </details>
+          <details class="faq-item">
+            <summary>我的商单脚本和品牌新品文案会被上传吗？</summary>
+            <p>不会。全部词库和 Aho-Corasick 匹配代码都打包在扩展本地，没有任何远程分析或统计请求，断网状态也能照常体检。</p>
+          </details>
+          <details class="faq-item">
+            <summary>目标平台改版后如果高亮不出现怎么办？</summary>
+            <p>随时可以点开浏览器右上角扩展图标，把文案粘贴进弹窗或点「抓取当前页/选区」继续检测；同时发邮件到 alannoon@qq.com 附上平台名，我会尽快更新适配器。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>NOON Lab</strong> · 词盾 EcomGuard v1.0.0 · 规则仅作发布前自查参考，不构成法律意见。</div>
+      <div class="footer-links">
+        <a href="privacy.html">隐私政策</a>
+        <a href="mailto:alannoon@qq.com">联系开发者 (alannoon@qq.com)</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Reuse the exact same zero-dependency engine bundled in the extension -->
+  <script src="vendor/aho-corasick.js"></script>
+  <script src="vendor/matcher.js"></script>
+  <script src="vendor/wordlists.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const matcher = globalThis.EcomGuardMatcher;
+      const wordlists = globalThis.EcomGuardWordlists;
+
+      const SAMPLES = {
+        xhs: `【年度最强美白祛斑精华】全网销量第一！\n采用军工级纯天然配方，100%有效根治痘印、三天变白，绝对安全无副作用！\n想要教程的评论区扣1，或者加V信领资料，姐妹们快冲！\n（注：本店最新款最大码装已补货，最近很多朋友问。）`,
+        ecom: `【全网最低价】秒杀同行！永不卡顿的量子护眼学习机，预防近视、提升智商100%拿证，包过保就业！错过再无，好评返现！`
+      };
+
+      const activePacks = new Set(Object.keys(wordlists.PACK_META));
+      let compiled = null;
+      let lastMatches = [];
+      let toastTimer = null;
+
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('visible'), 2200);
+      }
+
+      function rebuild() {
+        const ids = Array.from(activePacks);
+        compiled = matcher.compileRules(wordlists.getRulesForPacks(ids));
+      }
+
+      function renderPacks() {
+        const counts = wordlists.getPackCounts();
+        const box = $('demo-packs');
+        box.innerHTML = Object.values(wordlists.PACK_META).map((p) => {
+          const active = activePacks.has(p.id);
+          return `<button type="button" class="pack-chip ${active ? 'active' : ''}" data-pack="${p.id}">${escapeHtml(p.shortName)} (${counts[p.id] || 0})</button>`;
+        }).join('');
+        box.querySelectorAll('.pack-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.pack;
+            if (id === 'general') {
+              toast('通用基础词库默认开启');
+              return;
+            }
+            if (activePacks.has(id)) activePacks.delete(id);
+            else activePacks.add(id);
+            rebuild();
+            renderPacks();
+            scan();
+          });
+        });
+      }
+
+      function scan() {
+        const text = $('demo-text').value;
+        $('demo-char-count').textContent = `${text.length} 字`;
+        if (!compiled) rebuild();
+        const res = matcher.scanText(text, compiled);
+        lastMatches = res.matches;
+
+        $('demo-score').textContent = `合规分 ${res.score}`;
+        $('demo-red').textContent = `红 ${res.counts.red}`;
+        $('demo-orange').textContent = `橙 ${res.counts.orange}`;
+
+        const preview = $('demo-preview');
+        if (!text) {
+          preview.textContent = '在上方输入文案后，这里会按红/橙等级高亮显示命中的词条。';
+        } else {
+          let html = '';
+          let cur = 0;
+          for (const m of res.matches) {
+            html += escapeHtml(text.slice(cur, m.start));
+            const cls = m.level === 'orange' ? 'hl-orange' : 'hl-red';
+            html += `<mark class="${cls}" title="${escapeHtml(m.basis)}">${escapeHtml(m.matched)}</mark>`;
+            cur = m.end;
+          }
+          html += escapeHtml(text.slice(cur));
+          preview.innerHTML = html;
+        }
+
+        const hitsEl = $('demo-hits');
+        if (!text.trim()) {
+          hitsEl.innerHTML = '<div class="demo-empty">先粘贴文案，或点击右上角示例按钮试测。</div>';
+          $('demo-hint').textContent = '';
+          return;
+        }
+        if (res.matches.length === 0) {
+          hitsEl.innerHTML = '<div class="demo-empty">当前未检测到广告法违禁词或限流敏感词。</div>';
+          $('demo-hint').textContent = '已可放心复核发布';
+          return;
+        }
+
+        $('demo-hint').textContent = `共命中 ${res.counts.total} 处（含 ${res.counts.uniqueWords} 个词条）`;
+        hitsEl.innerHTML = res.matches.map((m, idx) => {
+          const cls = m.level === 'orange' ? 'hit-card orange' : 'hit-card';
+          const reps = (m.replacements || []).slice(0, 3).map((r) =>
+            `<button type="button" class="rep-chip" data-idx="${idx}" data-rep="${escapeHtml(r)}">→ ${escapeHtml(r)}</button>`
+          ).join('');
+          return `
+            <article class="${cls}">
+              <div class="hit-top">
+                <span class="hit-word">${escapeHtml(m.matched)}${m.obfuscated ? '（变形）' : ''}</span>
+                <span class="hit-cat">${escapeHtml(m.category)}</span>
+              </div>
+              <div class="hit-basis">${escapeHtml(m.basis)}</div>
+              <div class="hit-reps">${reps}</div>
+            </article>
+          `;
+        }).join('');
+
+        hitsEl.querySelectorAll('.rep-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.idx);
+            const rep = btn.dataset.rep;
+            const m = lastMatches[idx];
+            if (!m) return;
+            if (rep === '【请人工复核】') {
+              toast('建议结合上下文人工改写');
+              return;
+            }
+            const cur = $('demo-text').value;
+            $('demo-text').value = rep === '【建议删除】'
+              ? cur.slice(0, m.start) + cur.slice(m.end)
+              : matcher.applySingleReplace(cur, m, rep);
+            toast(`已替换「${m.matched}」`);
+            scan();
+          });
+        });
+      }
+
+      $('demo-sample-xhs').addEventListener('click', () => {
+        $('demo-text').value = SAMPLES.xhs;
+        scan();
+      });
+      $('demo-sample-ecom').addEventListener('click', () => {
+        $('demo-text').value = SAMPLES.ecom;
+        scan();
+      });
+      $('demo-clear').addEventListener('click', () => {
+        $('demo-text').value = '';
+        scan();
+      });
+      $('demo-replace-all').addEventListener('click', () => {
+        if (lastMatches.length === 0) {
+          toast('当前没有可替换的风险词');
+          return;
+        }
+        $('demo-text').value = matcher.applyAllReplacements($('demo-text').value, lastMatches);
+        scan();
+        toast('已替换为安全平替词，保留原有换行与标点');
+      });
+      $('demo-copy').addEventListener('click', async () => {
+        const val = $('demo-text').value;
+        if (!val.trim()) return;
+        try {
+          await navigator.clipboard.writeText(val);
+          toast('已复制文案');
+        } catch {
+          toast('请手动选择文本框内容复制');
+        }
+      });
+
+      let timer;
+      $('demo-text').addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(scan, 100);
+      });
+
+      // Boot with a realistic demo text so visitors see instant value in 3 seconds
+      $('demo-text').value = SAMPLES.xhs;
+      rebuild();
+      renderPacks();
+      scan();
+    })();
+  </script>
+</body>
+</html>

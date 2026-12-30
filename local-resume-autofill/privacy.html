@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私政策 — 稳填 LocalFill（NOON Lab）</title>
+  <meta name="description" content="稳填 LocalFill 浏览器扩展隐私政策：100% 本地存储、零云端上传、无账号、无遥测，以及用户自带 API Key 与赞助激活码的数据说明。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icons/icon-48.png" width="32" height="32" alt="稳填 LocalFill" />
+        稳填 LocalFill
+      </a>
+      <a class="btn btn-outline" href="index.html">返回产品首页</a>
+    </div>
+  </header>
+
+  <main class="doc-wrap">
+    <article class="doc-card">
+      <h1>隐私政策（Privacy Policy）</h1>
+      <p class="doc-meta">适用产品：稳填 LocalFill 浏览器扩展（Manifest V3） · 发布者：NOON Lab · 最后更新：2026 年 12 月 30 日</p>
+
+      <p>
+        稳填 LocalFill 的核心设计原则是<strong>零上传、零账号、纯本地运行</strong>。我们不运营任何用于收集用户简历、投递记录或浏览行为的后台服务器。
+      </p>
+
+      <h2>1. 我们收集哪些数据？</h2>
+      <p><strong>答案是不收集任何个人身份信息。</strong></p>
+      <ul>
+        <li>你在工作台录入的姓名、手机号、电子邮箱、身份证号、教育与实习经历、自我评价以及投递看板记录，<strong>全部只保存在你当前浏览器的本地隔离存储（<code>chrome.storage.local</code>）中</strong>。</li>
+        <li>我们不接入任何第三方统计 SDK（如 Google Analytics）、广告追踪、错误上报或遥测服务。</li>
+        <li>导出的加密备份文件使用浏览器原生 Web Crypto API（PBKDF2-SHA256 + AES-GCM-256）在本地生成，备份密码不会保存或上传，导出文件仅写入你的设备下载目录。</li>
+      </ul>
+
+      <h2>2. 浏览器扩展权限用途说明</h2>
+      <table class="doc-table">
+        <thead>
+          <tr><th>权限</th><th>类型</th><th>具体用途</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>storage</code></td>
+            <td>安装时必需</td>
+            <td>在本地 <code>chrome.storage.local</code> 存储简历档案、投递记录、界面设置及离线激活码状态。</td>
+          </tr>
+          <tr>
+            <td><code>activeTab</code></td>
+            <td>安装时必需</td>
+            <td>仅当你主动点击扩展图标时，临时获得当前标签页的访问权限，用于扫描/回填表单或提取当前岗位 JD。</td>
+          </tr>
+          <tr>
+            <td><code>scripting</code></td>
+            <td>安装时必需</td>
+            <td>仅在点击时向当前标签页按需注入填表脚本，不在后台常驻监听任意网页。</td>
+          </tr>
+          <tr>
+            <td>主流 AI API 域名</td>
+            <td>可选（<code>optional_host_permissions</code>）</td>
+            <td>仅在 Pro 用户主动使用「AI 按 JD 润色」并点击生成时，按需申请所选单个 HTTPS 接口域名（如 DeepSeek、通义千问、Kimi、智谱 GLM 或 OpenAI）。</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>本扩展<strong>未申请</strong> <code>&lt;all_urls&gt;</code>、<code>cookies</code>、<code>webRequest</code>、<code>history</code> 或剪贴板读取权限。</p>
+
+      <h2>3. 可选的第三方数据流向</h2>
+      <ul>
+        <li><strong>BYOK AI 润色功能（仅限 Pro 且由用户主动触发）</strong>：当你在本地填入自己的 API Key 并点击「生成润色结果」时，你粘贴的 JD 文本、待润色段落及简历摘要会通过 HTTPS 直接发送到你在设置中选定的官方 API 端点，不经过 NOON Lab 的任何服务器。该数据受相应服务商（如 DeepSeek、阿里云 DashScope、Moonshot、智谱 AI 或 OpenAI）自身的隐私条款约束。API Key 仅保存在本机，且不会被写入导出备份文件。</li>
+        <li><strong>离线激活码校验</strong>：Pro 激活码采用 ECDSA P-256 非对称数字签名，在你的浏览器本地完成验签，激活过程不会向任何服务器发送邮箱、设备信息或激活码。</li>
+        <li><strong>赞助 / 购买支持</strong>：如你通过爱发电等第三方平台赞助获取 Pro 激活码，订单与付款信息由该平台按其隐私政策处理，本扩展本身不会读取你的支付信息。</li>
+      </ul>
+
+      <h2>4. 你的数据删除权</h2>
+      <p>
+        你可以随时在扩展工作台的「Pro 与隐私」页面点击<strong>「彻底清空本机全部简历与记录」</strong>，或在浏览器扩展管理页（<code>edge://extensions</code> / <code>chrome://extensions</code>）移除本扩展，浏览器将同步清除该扩展域下的全部本地存储数据。
+      </p>
+
+      <h2>5. 联系方式</h2>
+      <p>
+        如对本隐私政策有任何疑问、发现潜在安全问题或需要行使相关权利，请邮件联系 NOON Lab：<a href="mailto:alannoon@qq.com">alannoon@qq.com</a>。
+      </p>
+      <p>
+        项目主页与公开隐私政策地址：<a href="https://noon-lab.github.io/local-resume-autofill/privacy.html">https://noon-lab.github.io/local-resume-autofill/privacy.html</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 NOON Lab · 稳填 LocalFill</div>
+      <div class="footer-links">
+        <a href="index.html">产品首页</a>
+        <a href="mailto:alannoon@qq.com">alannoon@qq.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

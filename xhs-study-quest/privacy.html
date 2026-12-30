@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>隐私政策 · 词斩闯关（WordQuest）</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: #fff7ed;
+      color: #1e293b;
+      line-height: 1.75;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 36px 20px 56px; }
+    .card {
+      background: #ffffff; border: 2px solid #fed7aa; border-radius: 22px;
+      padding: 28px; box-shadow: 0 6px 0 #fed7aa;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    h2 { font-size: 19px; margin: 24px 0 8px; color: #9a3412; }
+    p, li { color: #334155; font-size: 15px; }
+    .meta { color: #64748b; font-size: 13px; margin-bottom: 18px; }
+    a { color: #2563eb; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>词斩闯关隐私政策</h1>
+      <div class="meta">发布者：NOON Lab · 适用产品：词斩闯关（WordQuest，免费体验版与付费完整版） · 更新日期：2026-12-30</div>
+
+      <p>词斩闯关是一款纯前端离线运行的小红书小工具。我们没有自建服务器、数据库或用户账号体系，也不接入第三方广告或行为统计 SDK。</p>
+
+      <h2>1. 我们收集哪些信息</h2>
+      <p><strong>我们不收集、不上传任何个人身份信息。</strong>以下学习数据仅保存在你的设备本地存储（小红书小工具容器 Storage 或浏览器 <code>localStorage</code>）中：</p>
+      <ul>
+        <li>闯关进度、回合最高正确率与已解锁徽章；</li>
+        <li>本地错题本与艾宾浩斯下次复习时间戳；</li>
+        <li>每日打卡天数、今日学习词数与最高连击数；</li>
+        <li>音效开关、倒计时开关、每日目标与已选主题皮肤。</li>
+      </ul>
+
+      <h2>2. 设备权限说明</h2>
+      <ul>
+        <li><strong>相册写入权限（仅主动保存时触发）</strong>：当你点击打卡海报页面的「保存到相册」按钮时，小工具会调用小红书官方 <code>saveImageToPhotosAlbum</code> 接口将 Canvas 绘制的本地 PNG 图片保存至相册，不会读取你的相册内容。</li>
+        <li><strong>短振动反馈</strong>：答对或答错时调用小红书官方 <code>vibrateShort</code> 提供触感反馈，不涉及系统敏感权限。</li>
+      </ul>
+
+      <h2>3. 第三方支付与数据边界</h2>
+      <p>付费完整版通过小红书官方站内买断流程完成交易，开发者无法获取你的银行卡号、支付密码或实名身份信息。相关交易隐私受小红书平台隐私政策约束。</p>
+
+      <h2>4. 如何清除你的数据</h2>
+      <p>你可以在小工具底部「成就 → 偏好与本地数据」中点击「重置」，立即清空全部本机进度、错题本和徽章；卸载或清理小红书小工具缓存也会同步删除上述数据。</p>
+
+      <h2>5. 联系我们</h2>
+      <p>如对本隐私政策或词库版权有任何疑问，请发邮件至 <a href="mailto:alannoon@qq.com">alannoon@qq.com</a>（NOON Lab）。</p>
+      <p style="margin-top:20px;"><a href="./index.html">← 返回产品介绍页</a></p>
+    </div>
+  </div>
+</body>
+</html>
